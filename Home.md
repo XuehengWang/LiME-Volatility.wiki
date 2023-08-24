@@ -22,9 +22,9 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
     
     (a) Ubuntu/Debian可以使用apt安装：
 
-    $ sudo apt-get install build-essential autoconf dwarfdump git subversion pcregrep libpcre++-dev python-dev python-setuptools -y
+        $ sudo apt-get install build-essential autoconf dwarfdump git subversion pcregrep libpcre++-dev python-dev python-setuptools -y
 
-    $ sudo apt-get install automake libtool make gcc pkg-config
+        $ sudo apt-get install automake libtool make gcc pkg-config
 
     (b) 其他使用yum/dnf的系统，例如Fedora, CentOS, RHEL，可以安装对应的依赖包：
 
