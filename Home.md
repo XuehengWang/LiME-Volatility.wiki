@@ -18,6 +18,9 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
 <a name="Part1"></a>
 ### Part 1: 分析本机内存的具体步骤
+1. 
+![image](https://github.com/XuehengWang/LiME-Volatility/assets/71973702/dbd67ad8-ce5a-4391-b85c-4c35e7d66bb6)
+
 
 <a name="Part2"></a>
 ### Part 2: 分析外部目标机器内存的具体步骤
