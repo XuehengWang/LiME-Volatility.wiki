@@ -8,8 +8,9 @@
 ***
 
 ### Description:
-我们将介绍两个工具 -- LiME & Volatility；其中LiME作为内存提取工具，可以帮助我们获取
+我们将介绍两个工具 -- LiME & Volatility；其中LiME作为内存提取工具，可以帮助我们获取目标机器的内存文件，而Volatility则用来分析获取到的内存文件。Volatility2提供了很多Linux内存分析的插件，比如查看系统进程、网络连接状态、加载的内核模块、Bash命令等等，可以帮助我们更有效率地进行内存取证。
 
+Part 1: 在第一个使用场景中，我们将使用LiME抓取本机内存，然后使用Volatility直接在本地进行分析。此场景中我使用的试验内核是_Ubuntu_4_15_0-112-generic_
 
 
 
