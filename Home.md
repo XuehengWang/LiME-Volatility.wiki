@@ -25,7 +25,7 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
 > `$ sudo apt-get install automake libtool make gcc pkg-config`
 
-> (b) 其他使用yum/dnf的系统，例如Fedora, CentOS, RHEL, 可以安装对应的依赖包：
+> (b) 其他使用yum/dnf的系统，例如Fedora, CentOS, RHEL，可以安装对应的依赖包：
 
 > `$ sudo yum install kernel-headers kernel-devel elfutils-libelf-devel libdwarf-tools pcre-devel python2-devel python2-setuptools -y`
 
@@ -41,7 +41,7 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
 `$ sudo apt-get install yara -y`
 
-(c) 或者从这里下载: https://github.com/VirusTotal/yara/releases，然后安装
+(c) 或者从这里下载: <https://github.com/VirusTotal/yara/releases>，然后安装
 	$ tar -zxf yara-4.3.2.tar.gz
 	$ cd yara-4.3.2
 	$ ./bootstrap.sh
