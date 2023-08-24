@@ -20,12 +20,16 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
 ### Part 1: 分析本机内存的具体步骤
 1. Install Linux dependencies
 > (a) apt可以安装：
-> `$ sudo apt-get install build-essential autoconf dwarfdump git subversion pcregrep libpcre++-dev python-dev python-setuptools -y`
-> `$ sudo apt-get install automake libtool make gcc pkg-config`
 
-(b) yum/dnf可以安装：
-$ sudo yum install kernel-headers kernel-devel elfutils-libelf-devel libdwarf-tools pcre-devel python2-devel python2-setuptools -y
-$ sudo yum install automake libtool make gcc pkgconfig
+`$ sudo apt-get install build-essential autoconf dwarfdump git subversion pcregrep libpcre++-dev python-dev python-setuptools -y`
+
+`$ sudo apt-get install automake libtool make gcc pkg-config`
+
+> (b) yum/dnf可以安装：
+
+`$ sudo yum install kernel-headers kernel-devel elfutils-libelf-devel libdwarf-tools pcre-devel python2-devel python2-setuptools -y`
+
+`$ sudo yum install automake libtool make gcc pkgconfig`
 
 
 <a name="Part2"></a>
