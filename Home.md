@@ -33,13 +33,13 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
 2. Install Python dependencies
 **yara**
-> (a) 直接pip安装
+* (a) 直接pip安装
 
 > `$ pip install yara-python`
 
-> (b) 如果使用过程中报错，找不到，尝试直接在系统上安装yara👇
+* (b) 如果使用过程中报错，找不到，尝试直接在系统上安装yara👇
 
-> `sudo apt-get install yara -y`
+`$ sudo apt-get install yara -y`
 
 (c) 或者从这里下载: https://github.com/VirusTotal/yara/releases，然后安装
 	$ tar -zxf yara-4.3.2.tar.gz
