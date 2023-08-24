@@ -1,7 +1,7 @@
 # LiME + Volatility2 for Linux
 ### Prerequisites: 
 > * Set up Python2 environment 
-> * The target system (whose memory you want to analyze) could be 32/64-bit Linux kernels **2.6.11** to **5.5** (OpenSuSE, Ubuntu, Debian, CentOS, Fedora, Mandriva, etc)
+> * The target systems (whose memory we want to analyze) could be 32/64-bit Linux kernels **2.6.11** to **5.5** (OpenSuSE, Ubuntu, Debian, CentOS, Fedora, Mandriva, etc)
 >     * Note: This method is not suitable for later Linux versions, and please refer to the [official github repo](https://github.com/volatilityfoundation/volatility) for the usage on Windows and Mac
 > * If the above conditions are satisfied, let's start!
 
@@ -17,10 +17,10 @@ Part 2: 在第二个使用场景中，我们想要对外部测试机器进行内
 Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果遇到类似的问题可以参考章节[Part 3: Trouble Shooting](#TroubleShooting)。不过希望整个操作过程顺利流程，不遇到问题:)
 
 <a name="Part1"></a>
-### Part 1: 
+### Part 1: 分析本机内存的具体步骤
 
 <a name="Part2"></a>
-### Part 2: 
+### Part 2: 分析外部目标机器内存的具体步骤
 
 <a name="TroubleShooting"></a>
-### Trouble Shooting:
+### Part 3: Trouble Shooting:
