@@ -33,7 +33,9 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
         $ sudo yum install automake libtool make gcc pkgconfig
 
 2. Install Python dependencies
+
 **yara**
+    
     (a) 直接pip安装
 
         $ pip install yara-python`
@@ -43,12 +45,32 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
         $ sudo apt-get install yara -y`
 
     (c) 或者从这里下载: <https://github.com/VirusTotal/yara/releases>，然后安装
+        
         $ tar -zxf yara-4.3.2.tar.gz`
         $ cd yara-4.3.2`
         $ ./bootstrap.sh`
         $ ./configure`
         $ make`
         $ sudo make install`
+
+pycrypto
+
+    (a) Download source, unzip, and install
+
+        $ wget https://ftp.dlitz.net/pub/dlitz/crypto/pycrypto/pycrypto-2.6.1.tar.gz
+	$ tar -xvzf pycrypto-2.6.1.tar.gz
+	$ cd pycrypto-2.6.1
+	$ python setup.py build
+	$ sudo python setup.py build install
+
+distorm
+
+(a) 直接`$ pip install distorm3`
+
+(b) Download from: <https://github.com/gdabah/distorm/releases>，解压，然后:
+	
+        $ python setup.py build
+	$ python setup.py build install
 
 <a name="Part2"></a>
 ### Part 2: 分析外部目标机器内存的具体步骤
