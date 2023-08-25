@@ -68,7 +68,7 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
     (a) 直接`$ pip install distorm3`
 
     (b) 或者从<https://github.com/gdabah/distorm/releases>下载，解压，然后安装:  
-        $ python setup.py build
+        $ python setup.py build  
 	$ python setup.py build install
 
 3. (分析本机内存) 使用LiME抓取内存
