@@ -2,7 +2,7 @@
 ### Prerequisites: 
 > * Set up Python2 environment 
 > * The target systems (whose memory we want to analyze) could be 32/64-bit Linux kernels **2.6.11** to **5.5** (OpenSuSE, Ubuntu, Debian, CentOS, Fedora, Mandriva, etc)
->     * Note: This method is not suitable for later Linux versions, and please refer to the [official github repo](https://github.com/volatilityfoundation/volatility) for the usage on Windows and Mac
+>     * Note: This method is not suitable for later Linux versions, and please refer to the [volatility Github repo](https://github.com/volatilityfoundation/volatility) for the usage on Windows and Mac
 > * If the above conditions are satisfied, let's start!
 
 ***
@@ -28,27 +28,27 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
     (b) 其他使用yum/dnf的系统，例如Fedora, CentOS, RHEL，可以安装对应的依赖包：
 
-> `$ sudo yum install kernel-headers kernel-devel elfutils-libelf-devel libdwarf-tools pcre-devel python2-devel python2-setuptools -y`
+        $ sudo yum install kernel-headers kernel-devel elfutils-libelf-devel libdwarf-tools pcre-devel python2-devel python2-setuptools -y
 
-> `$ sudo yum install automake libtool make gcc pkgconfig`
+        $ sudo yum install automake libtool make gcc pkgconfig
 
 2. Install Python dependencies
 **yara**
     (a) 直接pip安装
 
-> `$ pip install yara-python`
+        $ pip install yara-python`
 
     (b) 如果使用过程中报错，找不到，尝试直接在系统上安装yara👇
 
-> `$ sudo apt-get install yara -y`
+        $ sudo apt-get install yara -y`
 
     (c) 或者从这里下载: <https://github.com/VirusTotal/yara/releases>，然后安装
-	`$ tar -zxf yara-4.3.2.tar.gz`
-	`$ cd yara-4.3.2`
-	`$ ./bootstrap.sh`
-	`$ ./configure`
-	`$ make`
-	`$ sudo make install`
+        $ tar -zxf yara-4.3.2.tar.gz`
+        $ cd yara-4.3.2`
+        $ ./bootstrap.sh`
+        $ ./configure`
+        $ make`
+        $ sudo make install`
 
 <a name="Part2"></a>
 ### Part 2: 分析外部目标机器内存的具体步骤
