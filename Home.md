@@ -25,13 +25,13 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
     
 * Ubuntu/Debian可以使用apt安装：
 
-    $ sudo apt-get install build-essential autoconf dwarfdump git subversion pcregrep libpcre++-dev python2-dev -y   
-    $ sudo apt-get install automake libtool make gcc pkg-config -y
+        $ sudo apt-get install build-essential autoconf dwarfdump git subversion pcregrep libpcre++-dev python2-dev -y   
+        $ sudo apt-get install automake libtool make gcc pkg-config -y
 
 * 其他使用yum/dnf的系统，例如Fedora, CentOS, RHEL，可以安装对应的依赖包：
 
-    $ sudo yum install kernel-headers kernel-devel elfutils-libelf-devel libdwarf-tools pcre-devel python2-devel python2-setuptools -y   
-    $ sudo yum install automake libtool make gcc pkgconfig -y
+        $ sudo yum install kernel-headers kernel-devel elfutils-libelf-devel libdwarf-tools pcre-devel python2-devel python2-setuptools -y   
+        $ sudo yum install automake libtool make gcc pkgconfig -y
 
 <a name="Step2"></a>
 **2. Install Python dependencies**
