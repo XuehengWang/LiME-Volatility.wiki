@@ -4,7 +4,7 @@
 > * The target systems (whose memory we want to analyze) could be 32/64-bit Linux kernels **2.6.11** to **5.5** (OpenSuSE, Ubuntu, Debian, CentOS, Fedora, Mandriva, etc).
 >     * Note: This method is not suitable for later Linux versions; And for the usage on Windows and Mac, please refer to [volatility's Github repo](https://github.com/volatilityfoundation/volatility).
 > * If you're trying to analyze a memory file from external machine, you need to use a host machine having same architecture as the target machine.  
->     * Note: If the architectures are different, you will need additional steps to add arguments such as `ARCH=``CROSS_COMPILE=` to the Makefile when compiling the target kernel with `$ make modules_prepare`. Please read [How to compile LiME for use on an Android device](https://github.com/504ensicsLabs/LiME/tree/master/doc) for more details.
+>     * Note: If the architectures are different, you will need additional steps to add arguments such as `ARCH=` and `CROSS_COMPILE=` to the Makefile when compiling the target kernel with `$ make modules_prepare`. Please read [How to compile LiME for use on an Android device](https://github.com/504ensicsLabs/LiME/tree/master/doc) for more details.
 > * If the above conditions are satisfied, let's start!
 
 ***
@@ -48,31 +48,22 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
     (c) 或者从<https://github.com/VirusTotal/yara/releases>下载，然后安装
         
-        $ tar -zxf yara-4.3.2.tar.gz`         
-        
-        $ cd yara-4.3.2`         
-        
-        $ ./bootstrap.sh`          
-        
-        $ ./configure`          
-        
-        $ make`  
-        
-        $ sudo make install`
+        $ tar -zxf yara-4.3.2.tar.gz`              
+        $ cd yara-4.3.2`            
+        $ ./bootstrap.sh`             
+        $ ./configure`                     
+        $ make`             
+        $ sudo make install`   
 
 * **pycrypto**
 
     (a) Download source, unzip, and install
 
-        $ wget https://ftp.dlitz.net/pub/dlitz/crypto/pycrypto/pycrypto-2.6.1.tar.gz
-	
-        $ tar -xvzf pycrypto-2.6.1.tar.gz
-	
-        $ cd pycrypto-2.6.1
-	
-        $ python setup.py build
-	
-        $ sudo python setup.py build install
+        $ wget https://ftp.dlitz.net/pub/dlitz/crypto/pycrypto/pycrypto-2.6.1.tar.gz   
+        $ tar -xvzf pycrypto-2.6.1.tar.gz   
+        $ cd pycrypto-2.6.1   
+        $ python setup.py build   
+        $ sudo python setup.py build install   
 
 * **distorm**
 
@@ -80,9 +71,8 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
     (b) 或者从<https://github.com/gdabah/distorm/releases>下载，解压，然后安装:  
         
-        $ python setup.py build  
-	
-        $ python setup.py build install
+        $ python setup.py build     
+        $ python setup.py build install   
 
 3. (分析本机内存) 使用LiME抓取内存
 
@@ -96,12 +86,9 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
 * **Download & Compile**
     
-        $ git clone https://github.com/504ensicsLabs/LiME
-    
-        $ cd LiME/src/
-    
-        $ make
-
+        $ git clone https://github.com/504ensicsLabs/LiME   
+        $ cd LiME/src/   
+        $ make   
     * Here, a compiled LKM is created
  
 
