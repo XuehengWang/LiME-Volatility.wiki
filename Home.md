@@ -3,6 +3,8 @@
 > * Set up Python2 environment 
 > * The target systems (whose memory we want to analyze) could be 32/64-bit Linux kernels **2.6.11** to **5.5** (OpenSuSE, Ubuntu, Debian, CentOS, Fedora, Mandriva, etc)
 >     * Note: This method is not suitable for later Linux versions; And for the usage on Windows and Mac, please refer to [volatility's Github repo](https://github.com/volatilityfoundation/volatility)
+> * If you're trying to analyze a memory file of external machine, you need to use a host machine having same architecture as the target machine.  
+>     * Note: If the architectures are different, you will need additional steps to add arguments such as "ARCH=", "CROSS_COMPILE=" to the Makefile when compiling the target kernel with `make modules_prepare`, please read [How to compile LiME for use on an Android device](https://github.com/504ensicsLabs/LiME/tree/master/doc) for more details.
 > * If the above conditions are satisfied, let's start!
 
 ***
@@ -14,7 +16,7 @@ Part 1: 在第一个使用场景中，我们将使用LiME抓取本机内存，�
 
 Part 2: 在第二个使用场景中，我们想要对外部测试机器进行内存取证。为了避免在测试机器上下载和编译额外的程序，或破坏测试机器的环境，我们将先在本机使用LiME编译一个内核模块（对应目标机器的内核版本），然后将编译好的内核模块放入测试机器上加载以抓取内存。之后，我们将获取的内存文件传回本机，使用Volatility进行分析。此场景中我使用的试验内核是`Ubuntu_4_15_0-112-generic`，请参考章节[Part 2: 分析外部目标机器内存的具体步骤](#Part2)依次安装和运行程序。
 
-Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果遇到类似的问题可以参考章节[Part 3: Trouble Shooting](#TroubleShooting)。不过希望整个操作过程顺利流程，不遇到问题:)
+Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果遇到类似的问题可以参考章节[Part 3: Trouble Shooting](#TroubleShooting)。不过预祝整个操作过程顺利流畅，不遇到坑和问题:)
 
 <a name="Part1"></a>
 ### Part 1: 分析本机内存的具体步骤
@@ -22,7 +24,7 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
     
     (a) Ubuntu/Debian可以使用apt安装：
 
-        $ sudo apt-get install build-essential autoconf dwarfdump git subversion pcregrep libpcre++-dev python-dev python-setuptools -y
+        $ sudo apt-get install build-essential autoconf dwarfdump git subversion pcregrep libpcre++-dev python2-dev -y
 
         $ sudo apt-get install automake libtool make gcc pkg-config
 
