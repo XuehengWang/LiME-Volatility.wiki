@@ -22,12 +22,12 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
 ### Part 1: 分析本机内存的具体步骤
 **1. Install Linux dependencies**
     
-    (a) Ubuntu/Debian可以使用apt安装：
+   (a) Ubuntu/Debian可以使用apt安装：
 
         $ sudo apt-get install build-essential autoconf dwarfdump git subversion pcregrep libpcre++-dev python2-dev -y   
         $ sudo apt-get install automake libtool make gcc pkg-config -y
 
-    (b) 其他使用yum/dnf的系统，例如Fedora, CentOS, RHEL，可以安装对应的依赖包：
+   (b) 其他使用yum/dnf的系统，例如Fedora, CentOS, RHEL，可以安装对应的依赖包：
 
         $ sudo yum install kernel-headers kernel-devel elfutils-libelf-devel libdwarf-tools pcre-devel python2-devel python2-setuptools -y   
         $ sudo yum install automake libtool make gcc pkgconfig -y
@@ -99,30 +99,32 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
     * 等待内存转储文件`dump.mem`生成，就完成了  
     * dump.mem是原始数据格式，尝试以下命令，看到第一行的Emil就 表示格式是lime   
         $  hexdump -C ~/LiME/dump.mem | head   
+        <img width="418" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/c5b85544-9bbe-4d52-873b-e9f8b7106dc3">
 
 **4. (分析本机内存) 安装volatility + 配置对应的profile**
 * Clone from Directory  
 
-    $ git clone https://github.com/volatilityfoundation/volatility.git  
-    $ cd volatility  
-    $ sudo python setup.py build install  
+        $ git clone https://github.com/volatilityfoundation/volatility.git  
+        $ cd volatility  
+        $ sudo python setup.py build install  
 
 * Create module.dwarf  
 
-    $ cd /tools/linux  
-    $ make  
+        $ cd /tools/linux  
+        $ make  
 
 * Make a profile：module.dwarf + System.map  
 
-    $ sudo zip $(lsb_release -i -s)_$(uname -r)_profile.zip ./volatility/tools/linux/module.dwarf /boot/System.map-$(uname -r)  
+        $ sudo zip $(lsb_release -i -s)_$(uname -r)_profile.zip ./volatility/tools/linux/module.dwarf /boot/System.map-$(uname -r)  
     * NOTE: module.dwarf是我们上一步make生成的，加上/boot 目录下的 System.map，组成了我们需要的配置文件  
 
 * Copy profile zip to the Volatility plugin path  
-    $ cp <name>.zip ./volatility/volatility/plugins/overlays/linux  
+        $ cp <name>.zip ./volatility/volatility/plugins/overlays/linux  
     * Test if installation is complete and profile is configured   
-    $ cd volatility  
-    $ python2 vol.py --info | grep $(lsb_release -i -s)  
+        $ cd volatility  
+        $ python2 vol.py --info | grep $(lsb_release -i -s)  
     * 这时候应该能识别到profile文件了  
+        <img width="405" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/01403f0d-9670-45ca-951b-3ae0c04a22e2">  
     * 具体volatility的一些功能请参考, 可以跳过 **Part 2: 分析外部目标机器内存的具体步骤**
 
 <a name="Part2"></a>
