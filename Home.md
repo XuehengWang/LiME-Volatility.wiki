@@ -34,7 +34,7 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
 2. Install Python dependencies
     
-    **yara** 
+    * **yara** 
     
     (a) 直接pip安装
 
@@ -46,18 +46,14 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
     (c) 或者从<https://github.com/VirusTotal/yara/releases>下载，然后安装
         
-        $ tar -zxf yara-4.3.2.tar.gz`
-        
-        $ cd yara-4.3.2`
-        
-        $ ./bootstrap.sh`
-        
-        $ ./configure`
-        
+        $ tar -zxf yara-4.3.2.tar.gz`         
+        $ cd yara-4.3.2`         
+        $ ./bootstrap.sh`          
+        $ ./configure`          
         $ make`  
         $ sudo make install`
 
-    **pycrypto**
+    * **pycrypto**
 
     (a) Download source, unzip, and install
 
@@ -67,7 +63,7 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
 	$ python setup.py build
 	$ sudo python setup.py build install
 
-    **distorm**
+    * **distorm**
 
 (a) 直接`$ pip install distorm3`
 
