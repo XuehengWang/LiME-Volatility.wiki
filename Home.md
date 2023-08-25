@@ -16,21 +16,21 @@ Part 1: 在第一个使用场景中，我们将使用LiME抓取本机内存，�
 
 Part 2: 在第二个使用场景中，我们想要对外部测试机器进行内存取证。为了避免在测试机器上下载和编译额外的程序，或破坏测试机器的环境，我们将先在本机使用LiME编译一个内核模块（对应目标机器的内核版本），然后将编译好的内核模块放入测试机器上加载以抓取内存。之后，我们将获取的内存文件传回本机，使用Volatility进行分析。此场景中我使用的试验内核是`CentOS linux-4.18.0-80.11.2.el8_0`，请参考章节[Part 2: 分析外部目标机器内存的具体步骤](#Part2)依次安装和运行程序。
 
-Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果遇到类似的问题可以参考章节[Part 3: Trouble Shooting](#TroubleShooting)。不过预祝整个操作过程顺利流畅，不遇到坑和问题:)
+Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果遇到类似的问题可以参考章节[Part 3: Trouble Shooting](#TroubleShooting)。不过，更希望整个操作过程顺利流畅，不遇到坑和问题:)
 
 <a name="Part1"></a>
 ### Part 1: 分析本机内存的具体步骤
 **1. Install Linux dependencies**
     
-   (a) Ubuntu/Debian可以使用apt安装：
+* Ubuntu/Debian可以使用apt安装：
 
-        $ sudo apt-get install build-essential autoconf dwarfdump git subversion pcregrep libpcre++-dev python2-dev -y   
-        $ sudo apt-get install automake libtool make gcc pkg-config -y
+    $ sudo apt-get install build-essential autoconf dwarfdump git subversion pcregrep libpcre++-dev python2-dev -y   
+    $ sudo apt-get install automake libtool make gcc pkg-config -y
 
-   (b) 其他使用yum/dnf的系统，例如Fedora, CentOS, RHEL，可以安装对应的依赖包：
+* 其他使用yum/dnf的系统，例如Fedora, CentOS, RHEL，可以安装对应的依赖包：
 
-        $ sudo yum install kernel-headers kernel-devel elfutils-libelf-devel libdwarf-tools pcre-devel python2-devel python2-setuptools -y   
-        $ sudo yum install automake libtool make gcc pkgconfig -y
+    $ sudo yum install kernel-headers kernel-devel elfutils-libelf-devel libdwarf-tools pcre-devel python2-devel python2-setuptools -y   
+    $ sudo yum install automake libtool make gcc pkgconfig -y
 
 **2. Install Python dependencies**
 
