@@ -79,7 +79,7 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
 **3. (分析本机内存) 使用LiME抓取内存**
 
 > _这一部分针对想要获取本机的内存，并原地进行分析的情况_
-> _可以参考[官方文档](https://github.com/volatilityfoundation/volatility/wiki/Linux)  
+> _可以参考[官方文档](https://github.com/volatilityfoundation/volatility/wiki/Linux)_  
 > _如果想要获取其他目标机器的内存，并传到本地进行分析，请参考 [Part 2: 分析外部目标机器内存的具体步骤](#Part2)_
 
 * 安装内核头文件
@@ -98,10 +98,10 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
 * Then use insmod to load it
     
         $ sudo insmod <name>.ko "path=../dump.mem format=lime timeout=0"
-    > 这里重要的是设置`format=lime timeout=0`  
-    > 等待内存转储文件`dump.mem`生成，就完成了  
-    > dump.mem是原始数据格式，尝试以下命令，看到第一行的Emil就 表示格式是lime   
-        $ hexdump -C ~/LiME/dump.mem | head   
+    > * 这里重要的是设置`format=lime timeout=0`  
+    > * 等待内存转储文件`dump.mem`生成，就完成了  
+    > * dump.mem是原始数据格式，尝试以下命令，看到第一行的Emil就 表示格式是lime   
+            $ hexdump -C ~/LiME/dump.mem | head   
         <img width="500" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/c5b85544-9bbe-4d52-873b-e9f8b7106dc3">
 
 **4. (分析本机内存) 安装volatility + 配置对应的profile**
@@ -119,7 +119,7 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
 * Make a profile：module.dwarf + System.map  
 
         $ sudo zip $(lsb_release -i -s)_$(uname -r)_profile.zip ./volatility/tools/linux/module.dwarf /boot/System.map-$(uname -r)  
-    > NOTE: module.dwarf是我们上一步make生成的，加上/boot 目录下的 System.map，组成了我们需要的配置文件  
+    > * NOTE: module.dwarf是我们上一步make生成的，加上/boot 目录下的 System.map，组成了我们需要的配置文件  
 
 * Copy profile zip to the Volatility plugin path  
         $ cp <name>.zip ./volatility/volatility/plugins/overlays/linux   
@@ -134,6 +134,9 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
 <a name="Part2"></a>
 ### Part 2: 分析外部目标机器内存的具体步骤  
+> _这部分的目的是在本机用LiME生成外部目标机器可用的内核模块，直接用目标机器加载模块获取内存，不需要在目标机器上下载和编译_
+> _可以参考文档<https://github.com/504ensicsLabs/LiME/blob/master/doc/external_modules.md>_
+
 **1. Install Linux dependencies**  
     * 请参考[Part 1, Step 1](#Step1)
 
@@ -141,18 +144,16 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
     * 请参考[Part 1, Step 2](#Step2)
 
 **3. (分析外部机器内存) 使用LiME抓取内存**  
-> 这部分的目的是在本机用LiME生成外部目标机器可用的内核模块，直接用目标机器加载模块获取内存，不需要在目标机器上下载和编译
-> 可以参考文档<https://github.com/504ensicsLabs/LiME/blob/master/doc/external_modules.md>
-
 * 下载LiME  
-    $ git clone https://github.com/504ensicsLabs/LiME  
+        $ git clone https://github.com/504ensicsLabs/LiME  
 
 * 寻找并下载目标机器的kernel source  
     (a) CentOS  
     * 从下面的连接中下载目标版本的rpm文件（将<version>替换为CentOS对应的版本），解压，找到对应的内核源码文件夹：
 <https://vault.centos.org/< version >/BaseOS/Source/SPackages/>
-    > 例如，使用`$(uname -r)`查询目标机器对应的版本号为`4.18.0-80.11.2.el8_0.x86_64`  
-    > 我以<https://vault.centos.org/>作为根目录开始搜索，在如下地址找到了对应的rpm文件  
+
+    > * 例如，使用`$(uname -r)`查询目标机器对应的版本号为`4.18.0-80.11.2.el8_0.x86_64`  
+    > * 我以<https://vault.centos.org/>作为根目录开始搜索，在如下地址找到了对应的rpm文件  
     <img width="285" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/032e4a07-59bf-4918-84c5-664b81190526">  
     > 
 
