@@ -2,9 +2,9 @@
 ### Prerequisites: 
 > * Set up Python2 environment 
 > * The target systems (whose memory we want to analyze) could be 32/64-bit Linux kernels **2.6.11** to **5.5** (OpenSuSE, Ubuntu, Debian, CentOS, Fedora, Mandriva, etc).
->     * Note: This method is not suitable for later Linux versions; And for the usage on Windows and Mac, please refer to [volatility's Github repo](https://github.com/volatilityfoundation/volatility).
+>     * NOTE: This method is not suitable for later Linux versions; And for the usage on Windows and Mac, please refer to [volatility's Github repo](https://github.com/volatilityfoundation/volatility).
 > * If you're trying to analyze a memory file from external machine, you need to use a host machine having same architecture as the target machine.  
->     * Note: If the architectures are different, you will need additional steps to add arguments such as `ARCH=` `CROSS_COMPILE=` to the Makefile when compiling the target kernel with `$ make modules_prepare`. Please read [How to compile LiME for use on an Android device](https://github.com/504ensicsLabs/LiME/tree/master/doc) for more details.
+>     * NOTE: If the architectures are different, you will need additional steps to add arguments such as `ARCH=` `CROSS_COMPILE=` to the Makefile when compiling the target kernel with `$ make modules_prepare`. Please read [How to compile LiME for use on an Android device](https://github.com/504ensicsLabs/LiME/tree/master/doc) for more details.
 > * If the above conditions are satisfied, let's start!
 
 ***
@@ -20,23 +20,23 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
 <a name="Part1"></a>
 ### Part 1: 分析本机内存的具体步骤
-1. Install Linux dependencies
+**1. Install Linux dependencies**
     
     (a) Ubuntu/Debian可以使用apt安装：
 
         $ sudo apt-get install build-essential autoconf dwarfdump git subversion pcregrep libpcre++-dev python2-dev -y   
-        $ sudo apt-get install automake libtool make gcc pkg-config
+        $ sudo apt-get install automake libtool make gcc pkg-config -y
 
     (b) 其他使用yum/dnf的系统，例如Fedora, CentOS, RHEL，可以安装对应的依赖包：
 
         $ sudo yum install kernel-headers kernel-devel elfutils-libelf-devel libdwarf-tools pcre-devel python2-devel python2-setuptools -y   
-        $ sudo yum install automake libtool make gcc pkgconfig
+        $ sudo yum install automake libtool make gcc pkgconfig -y
 
-2. Install Python dependencies
+**2. Install Python dependencies**
 
-* **pip for Python2**
-* **Python setuptools**  
-* **yara** 
+* pip for Python2
+* Python setuptools  
+* yara 
     
     (a) 直接pip安装
 
@@ -55,7 +55,7 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
         $ make             
         $ sudo make install   
 
-* **pycrypto**
+* pycrypto
 
     (a) Download source, unzip, and install
 
@@ -65,7 +65,7 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
         $ python setup.py build   
         $ sudo python setup.py build install   
 
-* **distorm**
+* distorm
 
     (a) 直接`$ pip install distorm3`
 
@@ -74,16 +74,16 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
         $ python setup.py build     
         $ python setup.py build install   
 
-3. (分析本机内存) 使用LiME抓取内存
+**3. (分析本机内存) 使用LiME抓取内存**
 
 > _这一部分针对想要获取本机的内存，并原地进行分析的情况_  
 > _如果想要获取其他目标机器的内存，并传到本地进行分析，请参考 [Part 2: 分析外部目标机器内存的具体步骤](#Part2)_
 
-* **安装内核头文件**
+* 安装内核头文件
     
         $ sudo apt install linux-headers-$(uname -r)
 
-* **Download & Compile**
+* Download & Compile
     
         $ git clone https://github.com/504ensicsLabs/LiME   
         $ cd LiME/src/   
@@ -92,7 +92,7 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
  
         <img width="258" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/18f6faa3-8337-47f1-a324-fb89bb9683fb">
 
-* **Then use insmod to load it**
+* Then use insmod to load it
     
         $ sudo insmod <name>.ko "path=../dump.mem format=lime timeout=0"
     * 这里重要的是设置`format=lime timeout=0`  
@@ -100,22 +100,31 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
     * dump.mem是原始数据格式，尝试以下命令，看到第一行的Emil就 表示格式是lime   
         $  hexdump -C ~/LiME/dump.mem | head   
 
-4. (分析本机内存) 安装volatility + 配置对应的profile
-* **Clone from Directory**  
+**4. (分析本机内存) 安装volatility + 配置对应的profile**
+* Clone from Directory  
 
     $ git clone https://github.com/volatilityfoundation/volatility.git  
     $ cd volatility  
     $ sudo python setup.py build install  
 
-* **Create module.dwarf**  
+* Create module.dwarf  
 
     $ cd /tools/linux  
     $ make  
 
-* **Make a profile：module.dwarf + System.map**  
+* Make a profile：module.dwarf + System.map  
 
     $ sudo zip $(lsb_release -i -s)_$(uname -r)_profile.zip ./volatility/tools/linux/module.dwarf /boot/System.map-$(uname -r)  
-    
+    * NOTE: module.dwarf是我们上一步make生成的，加上/boot 目录下的 System.map，组成了我们需要的配置文件  
+
+* Copy profile zip to the Volatility plugin path  
+    $ cp <name>.zip ./volatility/volatility/plugins/overlays/linux  
+    * Test if installation is complete and profile is configured   
+    $ cd volatility  
+    $ python2 vol.py --info | grep $(lsb_release -i -s)  
+    * 这时候应该能识别到profile文件了  
+    * 具体volatility的一些功能请参考, 可以跳过 **Part 2: 分析外部目标机器内存的具体步骤**
+
 <a name="Part2"></a>
 ### Part 2: 分析外部目标机器内存的具体步骤
 
