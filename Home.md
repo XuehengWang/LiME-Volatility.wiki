@@ -188,6 +188,13 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
 * 添加正确的kernel version
     * 使用`$ make kernelrelease`查看当前下载的内核源码所对应的版本，这时候应该是没有local version后缀的。比如目标机器`$(uname -r)`显示的版本是`4.18.0-80.11.2.el8_0.x86_64`，但此时`$ make kernelrelease`显示的只是`4.18.0`
 
+        <img width="374" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/fdd9fc4a-d162-44f9-a5ad-521bcc8dc917">
+    * 编辑.config，添加如下部分：
+        `CONFIG_LOCALVERSION="-80.11.2.el8_0.x86_64"`
+        `CONFIG_LOCALVERSION_AUTO=n`
+        <img width="291" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/8fea9a13-a8b8-4af4-be06-e92f452a6f35">
+
+
 
 <a name="TroubleShooting"></a>
 ### Part 3: Trouble Shooting:
