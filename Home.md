@@ -33,8 +33,8 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
         $ sudo yum install automake libtool make gcc pkgconfig
 
 2. Install Python dependencies
-
-**yara**
+    
+    **yara** 
     
     (a) 直接pip安装
 
@@ -53,7 +53,7 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
         $ make`
         $ sudo make install`
 
-pycrypto
+    **pycrypto**
 
     (a) Download source, unzip, and install
 
@@ -63,7 +63,7 @@ pycrypto
 	$ python setup.py build
 	$ sudo python setup.py build install
 
-distorm
+    **distorm**
 
 (a) 直接`$ pip install distorm3`
 
