@@ -4,7 +4,7 @@
 > * The target systems (whose memory we want to analyze) could be 32/64-bit Linux kernels **2.6.11** to **5.5** (OpenSuSE, Ubuntu, Debian, CentOS, Fedora, Mandriva, etc).
 >     * Note: This method is not suitable for later Linux versions; And for the usage on Windows and Mac, please refer to [volatility's Github repo](https://github.com/volatilityfoundation/volatility).
 > * If you're trying to analyze a memory file from external machine, you need to use a host machine having same architecture as the target machine.  
->     * Note: If the architectures are different, you will need additional steps to add arguments such as `ARCH=`, `CROSS_COMPILE=` to the Makefile when compiling the target kernel with `$ make modules_prepare`, please read [How to compile LiME for use on an Android device](https://github.com/504ensicsLabs/LiME/tree/master/doc) for more details.
+>     * Note: If the architectures are different, you will need additional steps to add arguments such as `ARCH=``CROSS_COMPILE=` to the Makefile when compiling the target kernel with `$ make modules_prepare`. Please read [How to compile LiME for use on an Android device](https://github.com/504ensicsLabs/LiME/tree/master/doc) for more details.
 > * If the above conditions are satisfied, let's start!
 
 ***
@@ -24,14 +24,12 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
     
     (a) Ubuntu/Debian可以使用apt安装：
 
-        $ sudo apt-get install build-essential autoconf dwarfdump git subversion pcregrep libpcre++-dev python2-dev -y
-
+        $ sudo apt-get install build-essential autoconf dwarfdump git subversion pcregrep libpcre++-dev python2-dev -y   
         $ sudo apt-get install automake libtool make gcc pkg-config
 
     (b) 其他使用yum/dnf的系统，例如Fedora, CentOS, RHEL，可以安装对应的依赖包：
 
-        $ sudo yum install kernel-headers kernel-devel elfutils-libelf-devel libdwarf-tools pcre-devel python2-devel python2-setuptools -y
-
+        $ sudo yum install kernel-headers kernel-devel elfutils-libelf-devel libdwarf-tools pcre-devel python2-devel python2-setuptools -y   
         $ sudo yum install automake libtool make gcc pkgconfig
 
 2. Install Python dependencies
@@ -94,15 +92,15 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
 * **安装内核头文件**
     
-    $ sudo apt install linux-headers-$(uname -r)
+        $ sudo apt install linux-headers-$(uname -r)
 
 * **Download & Compile**
     
-    $ git clone https://github.com/504ensicsLabs/LiME
+        $ git clone https://github.com/504ensicsLabs/LiME
     
-    $ cd LiME/src/
+        $ cd LiME/src/
     
-    $ make
+        $ make
 
     * Here, a compiled LKM is created
  
