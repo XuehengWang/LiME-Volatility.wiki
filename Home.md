@@ -40,7 +40,7 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
     
     (a) 直接pip安装
 
-        $ pip install yara-python`
+        $ pip install yara-python
 
     (b) 如果使用过程中报错，找不到，尝试直接在系统上安装yara👇
 
@@ -100,6 +100,22 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
     * dump.mem是原始数据格式，尝试以下命令，看到第一行的Emil就 表示格式是lime   
         $  hexdump -C ~/LiME/dump.mem | head   
 
+4. (分析本机内存) 安装volatility + 配置对应的profile
+* **Clone from Directory**  
+
+    $ git clone https://github.com/volatilityfoundation/volatility.git  
+    $ cd volatility  
+    $ sudo python setup.py build install  
+
+* **Create module.dwarf**  
+
+    $ cd /tools/linux  
+    $ make  
+
+* **Make a profile：module.dwarf + System.map**  
+
+    $ sudo zip $(lsb_release -i -s)_$(uname -r)_profile.zip ./volatility/tools/linux/module.dwarf /boot/System.map-$(uname -r)  
+    
 <a name="Part2"></a>
 ### Part 2: 分析外部目标机器内存的具体步骤
 
