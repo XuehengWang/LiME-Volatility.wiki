@@ -97,10 +97,10 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
 * Then use insmod to load it
     
         $ sudo insmod <name>.ko "path=../dump.mem format=lime timeout=0"
-    * 这里重要的是设置`format=lime timeout=0`  
-    * 等待内存转储文件`dump.mem`生成，就完成了  
+    > * 这里重要的是设置`format=lime timeout=0`  
+    > * 等待内存转储文件`dump.mem`生成，就完成了  
     * dump.mem是原始数据格式，尝试以下命令，看到第一行的Emil就 表示格式是lime   
-        $  hexdump -C ~/LiME/dump.mem | head   
+            $  hexdump -C ~/LiME/dump.mem | head   
         <img width="500" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/c5b85544-9bbe-4d52-873b-e9f8b7106dc3">
 
 **4. (分析本机内存) 安装volatility + 配置对应的profile**
@@ -118,7 +118,7 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
 * Make a profile：module.dwarf + System.map  
 
         $ sudo zip $(lsb_release -i -s)_$(uname -r)_profile.zip ./volatility/tools/linux/module.dwarf /boot/System.map-$(uname -r)  
-    * NOTE: module.dwarf是我们上一步make生成的，加上/boot 目录下的 System.map，组成了我们需要的配置文件  
+    > NOTE: module.dwarf是我们上一步make生成的，加上/boot 目录下的 System.map，组成了我们需要的配置文件  
 
 * Copy profile zip to the Volatility plugin path  
             $ cp <name>.zip ./volatility/volatility/plugins/overlays/linux   
