@@ -121,20 +121,20 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
     * NOTE: module.dwarf是我们上一步make生成的，加上/boot 目录下的 System.map，组成了我们需要的配置文件  
 
 * Copy profile zip to the Volatility plugin path  
-        $ cp <name>.zip ./volatility/volatility/plugins/overlays/linux   
+            $ cp <name>.zip ./volatility/volatility/plugins/overlays/linux   
     * Test if installation is complete and profile is configured   
-        $ cd volatility  
-        $ python2 vol.py --info | grep $(lsb_release -i -s)  
+            $ cd volatility  
+            $ python2 vol.py --info | grep $(lsb_release -i -s)  
     * 这时候应该能识别到profile文件了  
         <img width="600" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/01403f0d-9670-45ca-951b-3ae0c04a22e2">  
     * 具体volatility的一些功能请参考, 可以跳过 _Part 2: 分析外部目标机器内存的具体步骤_
 
 <a name="Part2"></a>
 ### Part 2: 分析外部目标机器内存的具体步骤  
-**1. Install Linux dependencies**
+**1. Install Linux dependencies**  
     * 请参考[Part 1, Step 1](#Step1)
 
-**2. Install Python dependencies**
+**2. Install Python dependencies**  
     * 请参考[Part 1, Step 2](#Step2)
 
 **3. 
