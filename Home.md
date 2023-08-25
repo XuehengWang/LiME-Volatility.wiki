@@ -4,7 +4,7 @@
 > * The target systems (whose memory we want to analyze) could be 32/64-bit Linux kernels **2.6.11** to **5.5** (OpenSuSE, Ubuntu, Debian, CentOS, Fedora, Mandriva, etc).
 >     * Note: This method is not suitable for later Linux versions; And for the usage on Windows and Mac, please refer to [volatility's Github repo](https://github.com/volatilityfoundation/volatility).
 > * If you're trying to analyze a memory file from external machine, you need to use a host machine having same architecture as the target machine.  
->     * Note: If the architectures are different, you will need additional steps to add arguments such as `ARCH=` and `CROSS_COMPILE=` to the Makefile when compiling the target kernel with `$ make modules_prepare`. Please read [How to compile LiME for use on an Android device](https://github.com/504ensicsLabs/LiME/tree/master/doc) for more details.
+>     * Note: If the architectures are different, you will need additional steps to add arguments such as `ARCH=`, `CROSS_COMPILE=` to the Makefile when compiling the target kernel with `$ make modules_prepare`. Please read [How to compile LiME for use on an Android device](https://github.com/504ensicsLabs/LiME/tree/master/doc) for more details.
 > * If the above conditions are satisfied, let's start!
 
 ***
@@ -76,9 +76,9 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
 3. (分析本机内存) 使用LiME抓取内存
 
-    _这一部分针对想要获取本机的内存，并原地进行分析的情况_
+> _这一部分针对想要获取本机的内存，并原地进行分析的情况_
 
-    _如果想要获取其他目标机器的内存，并传到本地进行分析，请参考[Part 2: 分析外部目标机器内存的具体步骤](#Part2)_
+    _如果想要获取其他目标机器的内存，并传到本地进行分析，请参考 [Part 2: 分析外部目标机器内存的具体步骤](#Part2)_
 
 * **安装内核头文件**
     
@@ -91,10 +91,15 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
         $ make   
     * Here, a compiled LKM is created
  
+<img width="258" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/18f6faa3-8337-47f1-a324-fb89bb9683fb">
 
 * **Then use insmod to load it**
     
-    $ sudo insmod <name>.ko "path=../dump.mem format=lime timeout=0"
+        $ sudo insmod <name>.ko "path=../dump.mem format=lime timeout=0"
+    * 这里重要的是设置`format=lime timeout=0`  
+    * 等待内存转储文件dump.mem生成，就完成了  
+    * dump.mem是原始数据格式，尝试以下命令，看到第一行的Emil就 表示格式是lime   
+        $  hexdump -C ~/LiME/RHEL8.3_64bit.mem | head   
 
 <a name="Part2"></a>
 ### Part 2: 分析外部目标机器内存的具体步骤
