@@ -44,7 +44,7 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
         $ sudo apt-get install yara -y`
 
-    (c) 或者从这里下载: <https://github.com/VirusTotal/yara/releases>，然后安装
+    (c) 或者从<https://github.com/VirusTotal/yara/releases>下载，然后安装
         
         $ tar -zxf yara-4.3.2.tar.gz`
         $ cd yara-4.3.2`
@@ -67,11 +67,28 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
 (a) 直接`$ pip install distorm3`
 
-(b) Download from: <https://github.com/gdabah/distorm/releases>，解压，然后:
+(b) 或者从<https://github.com/gdabah/distorm/releases>下载，解压，然后安装:
 	
         $ python setup.py build
 	$ python setup.py build install
 
+3. (分析本机内存) 使用LiME抓取内存
+    _这一部分针对想要获取本机的内存，并原地进行分析的情况_
+    _如果想要获取其他目标机器的内存，并传到本地进行分析，请参考[Part 2: 分析外部目标机器内存的具体步骤](#Part2)_
+
+安装内核头文件
+$ sudo apt install linux-headers-$(uname -r)
+
+ Download & Compile
+$ git clone https://github.com/504ensicsLabs/LiME
+$ cd LiME/src/
+$ make
+
+A compiled LKM is created
+ 
+
+Then use insmod to load it
+$ sudo insmod <name>.ko "path=../dump.mem format=lime timeout=0"
 <a name="Part2"></a>
 ### Part 2: 分析外部目标机器内存的具体步骤
 
