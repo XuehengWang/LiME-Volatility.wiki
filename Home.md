@@ -101,7 +101,7 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
     > * 这里重要的是设置`format=lime timeout=0`  
     > * 等待内存转储文件`dump.mem`生成，就完成了  
     > * dump.mem是原始数据格式，尝试以下命令，看到第一行的Emil就 表示格式是lime   
-            $ hexdump -C ~/LiME/dump.mem | head   
+            `$ hexdump -C ~/LiME/dump.mem | head`  
         <img width="500" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/c5b85544-9bbe-4d52-873b-e9f8b7106dc3">
 
 **4. (分析本机内存) 安装volatility + 配置对应的profile**
@@ -119,7 +119,7 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
 * Make a profile：module.dwarf + System.map  
 
         $ sudo zip $(lsb_release -i -s)_$(uname -r)_profile.zip ./volatility/tools/linux/module.dwarf /boot/System.map-$(uname -r)  
-    > * NOTE: module.dwarf是我们上一步make生成的，加上/boot 目录下的 System.map，组成了我们需要的配置文件  
+    > NOTE: module.dwarf是我们上一步make生成的，加上/boot 目录下的 System.map，组成了我们需要的配置文件  
 
 * Copy profile zip to the Volatility plugin path  
         $ cp <name>.zip ./volatility/volatility/plugins/overlays/linux   
@@ -138,16 +138,20 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
 > _可以参考文档<https://github.com/504ensicsLabs/LiME/blob/master/doc/external_modules.md>_
 
 **1. Install Linux dependencies**  
-    * 请参考[Part 1, Step 1](#Step1)
+    
+* 请参考[Part 1, Step 1](#Step1)
 
 **2. Install Python dependencies**  
-    * 请参考[Part 1, Step 2](#Step2)
+    
+* 请参考[Part 1, Step 2](#Step2)
 
 **3. (分析外部机器内存) 使用LiME抓取内存**  
 * 下载LiME  
+        
         $ git clone https://github.com/504ensicsLabs/LiME  
 
 * 寻找并下载目标机器的kernel source  
+    
     (a) CentOS  
     * 从下面的连接中下载目标版本的rpm文件（将<version>替换为CentOS对应的版本），解压，找到对应的内核源码文件夹：
 <https://vault.centos.org/< version >/BaseOS/Source/SPackages/>
