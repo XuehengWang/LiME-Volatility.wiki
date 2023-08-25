@@ -34,7 +34,7 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
 2. Install Python dependencies
     
-    * **yara** 
+* **yara** 
     
     (a) 直接pip安装
 
@@ -53,7 +53,7 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
         $ make`  
         $ sudo make install`
 
-    * **pycrypto**
+* **pycrypto**
 
     (a) Download source, unzip, and install
 
@@ -65,10 +65,9 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
     * **distorm**
 
-(a) 直接`$ pip install distorm3`
+    (a) 直接`$ pip install distorm3`
 
-(b) 或者从<https://github.com/gdabah/distorm/releases>下载，解压，然后安装:
-	
+    (b) 或者从<https://github.com/gdabah/distorm/releases>下载，解压，然后安装:  
         $ python setup.py build
 	$ python setup.py build install
 
