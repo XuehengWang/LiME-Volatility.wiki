@@ -101,7 +101,9 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
     > * 这里重要的是设置`format=lime timeout=0`  
     > * 等待内存转储文件`dump.mem`生成，就完成了  
     > * dump.mem是原始数据格式，尝试以下命令，看到第一行的Emil就 表示格式是lime   
-            `$ hexdump -C ~/LiME/dump.mem | head`  
+            
+        `$ hexdump -C ~/LiME/dump.mem | head`  
+
         <img width="500" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/c5b85544-9bbe-4d52-873b-e9f8b7106dc3">
 
 **4. (分析本机内存) 安装volatility + 配置对应的profile**
@@ -130,7 +132,7 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
     * 这时候应该能识别到profile文件了  
         <img width="600" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/01403f0d-9670-45ca-951b-3ae0c04a22e2">  
-    * 具体volatility的一些功能请参考, 可以跳过 _Part 2: 分析外部目标机器内存的具体步骤_
+    * 具体volatility的一些功能请参考[], 可以跳过 _Part 2_
 
 <a name="Part2"></a>
 ### Part 2: 分析外部目标机器内存的具体步骤  
@@ -150,16 +152,41 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
         
         $ git clone https://github.com/504ensicsLabs/LiME  
 
-* 寻找并下载目标机器的kernel source  
+* 寻找并下载目标机器的kernel source
+> [参考文档](https://github.com/504ensicsLabs/LiME/blob/master/doc/external_modules.md)中介绍了获取Ubuntu内核源码的详细步骤，还有一些其他的资源，可以参考；我试验的内核是`CentOS linux-4.18.0-80.11.2.el8_0`，下文会有详细步骤
     
     (a) CentOS  
-    * 从下面的连接中下载目标版本的rpm文件（将<version>替换为CentOS对应的版本），解压，找到对应的内核源码文件夹：
+    * 从下面的链接中下载目标版本的rpm文件（将<version>替换为CentOS对应的版本），解压，找到对应的内核源码文件夹：
 <https://vault.centos.org/< version >/BaseOS/Source/SPackages/>
 
     > * 例如，使用`$(uname -r)`查询目标机器对应的版本号为`4.18.0-80.11.2.el8_0.x86_64`  
     > * 我以<https://vault.centos.org/>作为根目录开始搜索，在如下地址找到了对应的rpm文件  
-    <img width="285" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/032e4a07-59bf-4918-84c5-664b81190526">  
-    > 
+
+    <img width="600" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/032e4a07-59bf-4918-84c5-664b81190526">  
+    > * 解压rpm文件，找到linux-<version>文件夹：
+    >     $ mkdir test
+            $ mv kernel-4.18.0-80.11.2.el8_0.src.rpm ./test
+            $ cd test
+            $ rpm2cpio kernel-4.18.0-80.11.2.el8_0.src.rpm | cpio -idmv
+            $ tar -xf linux-4.18.0-80.11.2.el8_0.tar.xz
+            $ cd linux-4.18.0-80.11.2.el8_0 
+
+    > 👆`linux-4.18.0-80.11.2.el8_0`就是我们的内核源码文件夹了
+
+    (b) Ubuntu
+
+        $ git clone http://kernel.ubuntu.com/git-repos/ubuntu/ubuntu-< release >.git
+	$ git tag -l
+	$ git checkout < tag > 
+
+* 调整内核配置文件  
+    * 回到目标机器，先将目标机器的`/boot/config-<version>`文件拷贝到本机刚刚下载的kernel source文件夹内(文件夹根目录)，改名为`.config`
+    * 然后在文件夹内执行`$ make olddefconfig`
+    
+        <img width="600" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/24e28a5d-bda0-471e-bd6d-e9130f8a416f">
+
+* 添加正确的kernel version
+    * 使用`$ make kernelrelease`查看当前下载的内核源码所对应的版本，这时候应该是没有local version后缀的。比如目标机器`$(uname -r)`显示的版本是`4.18.0-80.11.2.el8_0.x86_64`，但此时`$ make kernelrelease`显示的只是`4.18.0`
 
 
 <a name="TroubleShooting"></a>
