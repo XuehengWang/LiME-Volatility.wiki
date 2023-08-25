@@ -47,10 +47,14 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
     (c) 或者从<https://github.com/VirusTotal/yara/releases>下载，然后安装
         
         $ tar -zxf yara-4.3.2.tar.gz`
+        
         $ cd yara-4.3.2`
+        
         $ ./bootstrap.sh`
+        
         $ ./configure`
-        $ make`
+        
+        $ make`  
         $ sudo make install`
 
     **pycrypto**
