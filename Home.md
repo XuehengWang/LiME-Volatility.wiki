@@ -2,7 +2,7 @@
 ### Prerequisites: 
 > * Set up Python2 environment 
 > * The target systems (whose memory we want to analyze) could be 32/64-bit Linux kernels **2.6.11** to **5.5** (OpenSuSE, Ubuntu, Debian, CentOS, Fedora, Mandriva, etc)
->     * Note: This method is not suitable for later Linux versions, and please refer to the [volatility Github repo](https://github.com/volatilityfoundation/volatility) for the usage on Windows and Mac
+>     * Note: This method is not suitable for later Linux versions; And for the usage on Windows and Mac, please refer to [volatility's Github repo](https://github.com/volatilityfoundation/volatility)
 > * If the above conditions are satisfied, let's start!
 
 ***
