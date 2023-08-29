@@ -183,13 +183,15 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
     > <img width="600" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/032e4a07-59bf-4918-84c5-664b81190526">
   
     > * 解压rpm文件，找到linux-[version]文件夹： 
-    >     $ mkdir test
-    >     $ mv kernel-4.18.0-80.11.2.el8_0.src.rpm ./test
-    >     $ cd test
-    >     $ rpm2cpio kernel-4.18.0-80.11.2.el8_0.src.rpm | cpio -idmv
-    >     $ tar -xf linux-4.18.0-80.11.2.el8_0.tar.xz
-    >     $ cd linux-4.18.0-80.11.2.el8_0  
-    > * 👆`linux-4.18.0-80.11.2.el8_0`就是我们的内核源码文件夹了
+
+    >     $ mkdir test  
+    >     $ mv kernel-4.18.0-80.11.2.el8_0.src.rpm ./test  
+    >     $ cd test  
+    >     $ rpm2cpio kernel-4.18.0-80.11.2.el8_0.src.rpm | cpio -idmv  
+    >     $ tar -xf linux-4.18.0-80.11.2.el8_0.tar.xz  
+    >     $ cd linux-4.18.0-80.11.2.el8_0   
+
+    > * 👆`linux-4.18.0-80.11.2.el8_0`就是我们的内核源码文件夹了 
 
     (b) Ubuntu
 
