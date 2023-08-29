@@ -16,7 +16,9 @@ Part 1: 在第一个使用场景中，我们将使用LiME抓取本机内存，�
 
 Part 2: 在第二个使用场景中，我们想要对外部测试机器进行内存取证。为了避免在测试机器上下载和编译额外的程序，或破坏测试机器的环境，我们将先在本机使用LiME编译一个内核模块（对应目标机器的内核版本），然后将编译好的内核模块放入测试机器上加载以抓取内存。之后，我们将获取的内存文件传回本机，使用Volatility进行分析。此场景中我使用的试验内核是`CentOS linux-4.18.0-80.11.2.el8_0`，请参考章节[Part 2: 分析外部目标机器内存的具体步骤](#Part2)依次安装和运行程序。
 
-Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果遇到类似的问题可以参考章节[Part 3: Trouble Shooting](#TroubleShooting)。不过，更希望整个操作过程顺利流畅，不遇到坑和问题:)
+Part 3: 这部分会展示volatility一些常用的插件和功能，无论分析本机内存的场景还是外部机器的场景，这些插件都可以帮助我们进行内存取证。完成安装后可以参考章节[Part 3: volatility2的部分功能](#Examples)
+
+Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果遇到类似的问题可以参考章节[Part 4: Trouble Shooting](#TroubleShooting)。不过，更希望整个操作过程顺利流畅，不遇到坑和问题:)
 
 ---
 <a name="Part1"></a>
@@ -90,9 +92,9 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
 **3. (分析本机内存) 使用LiME抓取内存**
 
-> _这一部分针对想要获取本机的内存，并原地进行分析的情况_  
-> _可以参考[官方文档](https://github.com/volatilityfoundation/volatility/wiki/Linux)_   
-> _如果想要获取其他目标机器的内存，并传到本地进行分析，请参考 [Part 2: 分析外部目标机器内存的具体步骤](#Part2)_
+> * _这一部分针对想要获取本机的内存，并原地进行分析的情况_  
+> * _可以参考[官方文档](https://github.com/volatilityfoundation/volatility/wiki/Linux)_   
+> * _如果想要获取其他目标机器的内存，并传到本地进行分析，请参考 [Part 2: 分析外部目标机器内存的具体步骤](#Part2)_
 
 * 安装内核头文件
     
@@ -110,9 +112,9 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
 * Then use insmod to load it
     
         $ sudo insmod <name>.ko "path=../dump.mem format=lime timeout=0"
-    > 这里重要的是设置`format=lime timeout=0`  
-    > 等待内存转储文件`dump.mem`生成，就完成了  
-    > `dump.mem`是原始数据格式，尝试以下命令，看到第一行的Emil就 表示格式是lime   
+    > * 这里重要的是设置`format=lime timeout=0`  
+    > * 等待内存转储文件`dump.mem`生成，就完成了  
+    > * `dump.mem`是原始数据格式，尝试以下命令，看到第一行的Emil就 表示格式是lime   
             
     `$ hexdump -C ~/LiME/dump.mem | head`  
 
@@ -133,7 +135,7 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
 * Make a profile：module.dwarf + System.map  
 
         $ sudo zip $(lsb_release -i -s)_$(uname -r)_profile.zip ./volatility/tools/linux/module.dwarf /boot/System.map-$(uname -r)  
-    > NOTE: module.dwarf是我们上一步make生成的，加上/boot 目录下的 System.map，组成了我们需要的配置文件  
+    > NOTE: `module.dwarf`是我们上一步make生成的，加上`/boot`目录下的`System.map`，组成了我们需要的配置文件  
 
 * Copy profile zip to the Volatility plugin path  
         $ cp <name>.zip ./volatility/volatility/plugins/overlays/linux   
@@ -267,7 +269,9 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
     * 这时候应该就可以识别到Profile文件了，可以开始分析内存文件  
 
 ---
-### Part 3: volatility2的部分功能  
+<a name="Examples"></a>
+### Part 3: volatility2的部分功能
+
 > In this part, we will introduce some Linux plugins of volatility to analyze the memory file we extracted (either from our local machine or some external machines)  
 > Before this step, we need to make sure the profile we built matches the target system in **Linux distribution**, **exact kernel version**, and **CPU architecture** (32-bit, 64-bit, etc)  
 > 在使用volatility的任何插件时，python命令行都需要带上`--profile=`
