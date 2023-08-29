@@ -194,9 +194,9 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
     (b) Ubuntu
 
-        $ git clone http://kernel.ubuntu.com/git-repos/ubuntu/ubuntu-[release].git   
-	$ git tag -l   
-	$ git checkout [tag]   
+        $ git clone http://kernel.ubuntu.com/git-repos/ubuntu/ubuntu-[release].git
+	$ git tag -l  
+	$ git checkout [tag]  
 
 * 调整内核配置文件  
     * 回到目标机器，先将目标机器的`/boot/config-[version]`文件拷贝到本机刚刚下载的kernel source文件夹内(文件夹根目录)，改名为`.config`  
