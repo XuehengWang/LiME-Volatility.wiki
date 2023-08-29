@@ -7,7 +7,7 @@
 >     * NOTE: If the architectures are different, you will need additional steps to add arguments such as `ARCH=` `CROSS_COMPILE=` to the Makefile when compiling the target kernel with `$ make modules_prepare`. Please read [How to compile LiME for use on an Android device](https://github.com/504ensicsLabs/LiME/tree/master/doc) for more details.
 > * If the above conditions are satisfied, let's start!
 
-***
+---
 
 ### Description:
 我们将介绍两个工具 -- LiME & Volatility；其中LiME作为内存提取工具，可以帮助我们获取目标机器的内存文件，而Volatility则用来分析获取到的内存文件。Volatility2提供了很多Linux内存分析的插件，比如查看系统进程、网络连接状态、加载的内核模块、Bash命令等等，可以帮助我们更有效率地进行内存取证。
