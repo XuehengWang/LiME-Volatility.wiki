@@ -171,10 +171,9 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
         $ git clone https://github.com/504ensicsLabs/LiME  
 
 * 寻找并下载目标机器的kernel source
-> [参考文档](https://github.com/504ensicsLabs/LiME/blob/master/doc/external_modules.md)中介绍了获取Ubuntu内核源码的详细步骤，还有一些其他的资源，可以参考；我试验的内核是`CentOS linux-4.18.0-80.11.2.el8_0`，下文会有详细步骤
+    * [参考文档](https://github.com/504ensicsLabs/LiME/blob/master/doc/external_modules.md)中介绍了获取Ubuntu内核源码的详细步骤，还有一些其他的资源，可以参考；我试验的内核是`CentOS linux-4.18.0-80.11.2.el8_0`，下文会有详细步骤
     
-    (a) CentOS
-
+    (a) CentOS  
     * 从下面的链接中下载目标版本的rpm文件（将[version]替换为CentOS对应的版本），解压，找到对应的内核源码文件夹:  
     <https://vault.centos.org/[version]/BaseOS/Source/SPackages/>
 
