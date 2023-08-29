@@ -177,11 +177,13 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
     * 从下面的链接中下载目标版本的rpm文件（将[version]替换为CentOS对应的版本），解压，找到对应的内核源码文件夹:  
     <https://vault.centos.org/[version]/BaseOS/Source/SPackages/>
 
-    > * 例如，使用`$(uname -r)`查询目标机器对应的版本号为`4.18.0-80.11.2.el8_0.x86_64`  
+    > * 例如，我使用`$(uname -r)`查询目标机器对应的版本号为`4.18.0-80.11.2.el8_0.x86_64`  
     > * 我以<https://vault.centos.org/>作为根目录开始搜索，在如下地址找到了对应的rpm文件  
 
-    <img width="600" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/032e4a07-59bf-4918-84c5-664b81190526">  
+    <img width="600" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/032e4a07-59bf-4918-84c5-664b81190526">
+  
     > * 解压rpm文件，找到linux-[version]文件夹：
+
     >     $ mkdir test
             $ mv kernel-4.18.0-80.11.2.el8_0.src.rpm ./test
             $ cd test
@@ -189,7 +191,7 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
             $ tar -xf linux-4.18.0-80.11.2.el8_0.tar.xz
             $ cd linux-4.18.0-80.11.2.el8_0 
 
-    > 👆`linux-4.18.0-80.11.2.el8_0`就是我们的内核源码文件夹了
+    > * 👆`linux-4.18.0-80.11.2.el8_0`就是我们的内核源码文件夹了
 
     (b) Ubuntu
 
