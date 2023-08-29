@@ -39,12 +39,12 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
 * pip for Python2
     * We can install pip with Python2, for example:  
-        $ wget https://bootstrap.pypa.io/pip/2.7/get-pip.py  
-        $ python2 get-pip.py
+            $ wget https://bootstrap.pypa.io/pip/2.7/get-pip.py  
+            $ python2 get-pip.py
 
 * Python setuptools  
     * Once we've installed pip, we can then install setuptools using the command:  
-        $ python2 -m pip install setuptools
+            $ python2 -m pip install setuptools  
  
 * yara 
     
@@ -142,6 +142,7 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
         <img width="600" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/01403f0d-9670-45ca-951b-3ae0c04a22e2">  
     * 具体volatility的一些功能请参考[], 可以跳过 _Part 2_
 
+---
 <a name="Part2"></a>
 ### Part 2: 分析外部目标机器内存的具体步骤  
 > _这部分的目的是在本机用LiME生成外部目标机器可用的内核模块，直接用目标机器加载模块获取内存，不需要在目标机器上下载和编译_
@@ -259,6 +260,7 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
     * 这时候应该就可以识别到Profile文件了，可以开始分析内存文件  
 
+---
 ### Part 3: volatility2的部分功能  
 > In this part, we will introduce some Linux plugins of volatility to analyze the memory file we extracted (either from our local machine or some external machines)  
 > Before this step, we need to make sure the profile we built matches the target system in **Linux distribution**, **exact kernel version**, and **CPU architecture** (32-bit, 64-bit, etc)  
@@ -303,6 +305,7 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
 确认我们的profile文件生效并与抓取内存的版本匹配
 
+---
 <a name="TroubleShooting"></a>
 ### Part 4: Trouble Shooting
 
