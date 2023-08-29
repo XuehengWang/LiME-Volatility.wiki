@@ -195,6 +195,196 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
         <img width="291" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/8fea9a13-a8b8-4af4-be06-e92f452a6f35">
 
 
+    * 再尝试`$ make kernelrelease`，显示的版本应该就全了  
+[pic]
+    * 最后执行`$ make modules_prepare`  
+
+* 回到LiME/src文件夹进行编译  
+
+    $ cd LiME/src/  
+    $ make -C ~/Desktop/test1/linux-4.18.0-80.el8/ KVER=4.18.0-80.11.2.el8_0.x86_64 M=$(pwd)  
+
+    * 这里`~/Desktop/test1/linux-4.18.0-80.el8/`是下载的kernel source的文件夹  
+    * `KVER=`后面是kernel version  
+
+* A compiled lime.ko is created，放到目标机器中加载  
+    * 先将上一步生成的内核模块`lime.ko`拷贝到目标机器中，加载：
+
+        $ sudo insmod lime.ko "path=./dump.mem format=lime timeout=0"   
+
+    * 然后等待`dump.mem`在当前文件夹中生成  
+
+**6. (分析外部机器内存) 安装volatility + 配置对应的profile**  
+> 这步的目的是把从目标机器上获取的内存文件传输到本机，用volatility进行分析，这些步骤不需要在目标机器上执行  
+
+* Clone from Directory 
+
+        $ git clone https://github.com/volatilityfoundation/volatility.git
+        $ cd volatility
+        $ sudo python setup.py build install
+
+* Create module.dwarf
+
+        $ cd /tools/linux  
+
+    * 按照下图修改Makefile，指向我们之前下载并配置的内核源码文件目录(comment掉原来的Makefile内容，然后参照下图修改`drawf`部分)
+
+[pic] 
+        $ make  
+
+* Make a profile zip：module.dwarf + System.map       
+
+    * 从目标机器中找到`/boot/System.map-[version]`文件，复制到本机  
+
+        $ sudo zip <name>._profile.zip ./volatility/tools/linux/module.dwarf System.map  
+
+    * 注：上面`System.map`使用的是目标机器的，`module.dwarf`是上一步使用make生成的  
+
+* Copy profile zip to the Volatility plugin path  
+
+        $ cp [name].zip ./volatility/volatility/plugins/overlays/linux  
+
+* Test if installation is complete and profile is configured  
+
+        $ cd volatility  
+        $ python2 vol.py --info | grep Linux  
+
+    * 这时候应该就可以识别到Profile文件了，可以开始分析内存文件  
+
+### Part 3: volatility2的部分功能  
+> In this part, we will introduce some Linux plugins of volatility to analyze the memory file we extracted (either from our local machine or some external machines)  
+> Before this step, we need to make sure the profile we built matches the target system in **Linux distribution**, **exact kernel version**, and **CPU architecture** (32-bit, 64-bit, etc)  
+> 在使用volatility的任何插件时，python命令行都需要带上`--profile=`
+> 例如下图，我确认了生成的Profile与我获取内存的内核版本一致后，在使用任何插件时都应在命令行包含`--profile=LinuxUbuntu_4_15_0-112-generic_profilex64`  
+
+* Linux支持的Plugins
+
+    $ python2 vol.py --info  | grep linux
+
+* linux_psaux: 查看系统运行的程序
+
+    $ python2 vol.py -f ../LiME/dump.mem linux_psaux --profile=<Profile name>
+
+* linux_netstat: 查看网络连接状态
+
+    $ python2 vol.py -f ../LiME/dump.mem linux_netstat --profile=<Profile name>
+
+* linux_mount: which file system were mounted
+
+    $ python2 vol.py -f ../LiME/dump.mem linux_mount --profile=<Profile name>
+
+* linux_mount: what kernel modules were loaded
+
+    $ python2 vol.py -f ../LiME/dump.mem linux_lsmod --profile=<Profile name>
+
+* linux_bash: 查看Bash command history
+
+    $ python2 vol.py -f ../LiME/dump.mem linux_bash --profile=<Profile name>
+
+* linux_mount: what files were opened by which processes
+
+    $ python2 vol.py -f ../LiME/dump.mem linux_lsof --profile=<Profile name>
+
+* Check the Linux plugins scripts
+
+    $ ls volatility/plugins/linux/
+	
+* open a shell within the memory dump
+
+    $ python2 vol.py -f ../LiME/dump.mem linux_volshell --profile=<Profile name> -v
+
+确认我们的profile文件生效并与抓取内存的版本匹配
 
 <a name="TroubleShooting"></a>
-### Part 3: Trouble Shooting:
+### Part 4: Trouble Shooting
+
+> 一些可能遇到的问题和解决方案，Good luck!  
+
+* 安装yara-python时遇到openssl报错：`openssl/x509.h: No such file or directory`   
+
+**Solution:**
+https://stackoverflow.com/questions/17915098/openssl-ssl-h-no-such-file-or-directory-during-installation-of-git
+
+***
+
+* /bin/sh: dwarfdump: command not found
+
+**Solution:** 
+1. First try to apt-get dwarfdump on Debian/Ubuntu or the libdwarf-tools package on other distributions.
+2. If failed, try to build from the [source package](https://www.prevanders.net/dwarf.html), make sure to build libdwarf first and then dwarfdump
+3. CentOS参考[这篇文章](https://blog.csdn.net/Edidaughter/article/details/113647414)解决了问题
+
+***
+
+* Volatility make的时候出现：
+
+    CC [M] .../volatility/tools/linux/module.o
+    MODPOST .../volatility/tools/linux/Module.symvers
+    ERROR: modpost: missing MODULE_LICENSE() in .../volatility/tools/linux/module.o
+    make[1]: *** [scripts/Makefile.modpost:150: .../volatility/tools/linux/Module.symvers] Error 1
+
+**Solution:** 
+add `MODULE_LICENSE("GPL");` as last line in file `volatility/tools/linux/module.c`
+
+***
+
+* linux-header-…头文件找不到（E: Unable to locate package linux-headers）
+
+**Solution:** 
+添加软件源
+Kali可以尝试：
+https://blog.csdn.net/qq_21774161/article/details/68070594
+https://zhuanlan.zhihu.com/p/440536192
+
+Ubuntu可以尝试：https://blog.csdn.net/dafeigehaha/article/details/113704911
+
+*** 
+
+* libpcre++-dev找不到 (Unable to locate package libpcre++-dev) 
+
+**Solution:** 
+将`libpcre++-dev`改为`libpcre3-dev`
+
+***
+
+* 在编译内核`$ make modules_prepare`时，遇到`multiple definition of 'yylloc' error`
+
+**Solution:** 
+https://github.com/BPI-SINOVOIP/BPI-M4-bsp/issues/
+https://blog.csdn.net/zhangpengfei991023/article/details/109672491
+
+***
+
+* 在编译内核`$ make modules_prepare`时，遇到`New address family defined, please update secclass_map`
+
+**Solution:** 
+https://mudongliang.github.io/2021/01/20/error-new-address-family-defined-please-update-secclass_map.html
+
+* 在编译内核`$ make modules_prepare`时，遇到：
+
+    /bin/sh: 1: bison: not found
+    /bin/sh: 1: flex: not found
+    /bin/sh: 1: bc: not found
+
+**Solution:** 
+
+遇到类似问题，直接用apt安装缺失的依赖包就可以了
+
+***
+
+* github.com的443端口连接不上
+
+**Solution:**
+
+    $ git config --global url."https://ghproxy.com/https://github.com".insteadOf https://github.com
+
+
+* 如果默认使用Python3，一些命令可能需要明确指出安装在Python2的目录下，或者安装与Python2适配的工具，例如使用：
+
+    $ sudo apt install -y python2-dev python2-setuptools  
+    $ pip2 install / python2 -m pip install  
+
+* 安装libelf可以参考[这篇文章](https://tinylab.org/libelf/)
+
+* 如果运行volatility出现类似`address space not found`的问题，需要检查Profile文件的生成过程是否正确
+
