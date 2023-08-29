@@ -16,7 +16,7 @@ Part 1: 在第一个使用场景中，我们将使用LiME抓取本机内存，�
 
 Part 2: 在第二个使用场景中，我们想要对外部测试机器进行内存取证。为了避免在测试机器上下载和编译额外的程序，或破坏测试机器的环境，我们将先在本机使用LiME编译一个内核模块（对应目标机器的内核版本），然后将编译好的内核模块放入测试机器上加载以抓取内存。之后，我们将获取的内存文件传回本机，使用Volatility进行分析。此场景中我使用的试验内核是`CentOS linux-4.18.0-80.11.2.el8_0`，请参考章节[Part 2: 分析外部目标机器内存的具体步骤](#Part2)依次安装和运行程序。
 
-Part 3: 这部分会展示volatility一些常用的插件和功能，无论分析本机内存的场景还是外部机器的场景，这些插件都可以帮助我们进行内存取证。完成安装后可以参考章节[Part 3: volatility2的部分功能](#Examples)
+Part 3: 这部分会展示volatility一些常用的插件和功能，无论分析本机内存的场景还是外部机器的场景，这些插件都可以帮助我们进行内存取证。完成安装后可以参考章节[Part 3: volatility2的部分功能](#Examples)。
 
 Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果遇到类似的问题可以参考章节[Part 4: Trouble Shooting](#TroubleShooting)。不过，更希望整个操作过程顺利流畅，不遇到坑和问题:)
 
@@ -137,22 +137,25 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
         $ sudo zip $(lsb_release -i -s)_$(uname -r)_profile.zip ./volatility/tools/linux/module.dwarf /boot/System.map-$(uname -r)  
     > NOTE: `module.dwarf`是我们上一步make生成的，加上`/boot`目录下的`System.map`，组成了我们需要的配置文件  
 
-* Copy profile zip to the Volatility plugin path  
+* Copy profile zip to the Volatility plugin path
+
         $ cp <name>.zip ./volatility/volatility/plugins/overlays/linux   
 
-* Test if installation is complete and profile is configured   
+* Test if installation is complete and profile is configured
+
         $ cd volatility  
         $ python2 vol.py --info | grep $(lsb_release -i -s)  
 
-    * 这时候应该能识别到profile文件了  
+    * 这时候应该能识别到profile文件了👇
+
         <img width="600" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/01403f0d-9670-45ca-951b-3ae0c04a22e2">  
-    * 具体volatility的一些功能请参考[], 可以跳过 _Part 2_
+    * 具体volatility的一些功能请参考[Part 3: volatility2的部分功能](#Examples), 可以跳过 _Part 2_
 
 ---
 <a name="Part2"></a>
 ### Part 2: 分析外部目标机器内存的具体步骤  
-> _这部分的目的是在本机用LiME生成外部目标机器可用的内核模块，直接用目标机器加载模块获取内存，不需要在目标机器上下载和编译_
-> _可以参考文档<https://github.com/504ensicsLabs/LiME/blob/master/doc/external_modules.md>_
+> * _这部分的目的是在本机用LiME生成外部目标机器可用的内核模块，直接用目标机器加载模块获取内存，不需要在目标机器上下载和编译_
+> * _可以参考文档<https://github.com/504ensicsLabs/LiME/blob/master/doc/external_modules.md>_
 
 **1. Install Linux dependencies**  
     
@@ -172,7 +175,7 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
     
     (a) CentOS  
     * 从下面的链接中下载目标版本的rpm文件（将<version>替换为CentOS对应的版本），解压，找到对应的内核源码文件夹：
-<https://vault.centos.org/< version >/BaseOS/Source/SPackages/>
+<https://vault.centos.org/[version]/BaseOS/Source/SPackages/>
 
     > * 例如，使用`$(uname -r)`查询目标机器对应的版本号为`4.18.0-80.11.2.el8_0.x86_64`  
     > * 我以<https://vault.centos.org/>作为根目录开始搜索，在如下地址找到了对应的rpm文件  
