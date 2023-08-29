@@ -179,7 +179,7 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
     > * 例如，我使用`$(uname -r)`查询目标机器对应的版本号为`4.18.0-80.11.2.el8_0.x86_64`  
     > * 我以<https://vault.centos.org/>作为根目录开始搜索，在如下地址找到了对应的rpm文件  
-    > <img width="600" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/032e4a07-59bf-4918-84c5-664b81190526">
+    > <img width="500" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/032e4a07-59bf-4918-84c5-664b81190526">
   
     * 解压rpm文件，找到linux-[version]文件夹： 
 
@@ -202,29 +202,29 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
     * 回到目标机器，先将目标机器的`/boot/config-<version>`文件拷贝到本机刚刚下载的kernel source文件夹内(文件夹根目录)，改名为`.config`  
     * 然后在文件夹内执行`$ make olddefconfig`
     
-        <img width="400" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/24e28a5d-bda0-471e-bd6d-e9130f8a416f">
+        <img width="500" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/24e28a5d-bda0-471e-bd6d-e9130f8a416f">
 
 * 添加正确的kernel version
     * 使用`$ make kernelrelease`查看当前下载的内核源码所对应的版本，这时候应该是没有local version后缀的。比如目标机器`$(uname -r)`显示的版本是`4.18.0-80.11.2.el8_0.x86_64`，但此时`$ make kernelrelease`显示的只是`4.18.0`
 
-        <img width="400" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/fdd9fc4a-d162-44f9-a5ad-521bcc8dc917">
+        <img width="500" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/fdd9fc4a-d162-44f9-a5ad-521bcc8dc917">
     * 编辑.config，添加如下部分：
         `CONFIG_LOCALVERSION="-80.11.2.el8_0.x86_64"`
         `CONFIG_LOCALVERSION_AUTO=n`
 
-        <img width="400" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/8fea9a13-a8b8-4af4-be06-e92f452a6f35">
+        <img width="500" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/8fea9a13-a8b8-4af4-be06-e92f452a6f35">
 
 
     * 再尝试`$ make kernelrelease`，显示的版本应该就全了  
 
-        <img width="400" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/84f35379-ed79-4c6e-87ad-25de0c1a5935">
+        <img width="500" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/84f35379-ed79-4c6e-87ad-25de0c1a5935">
 
     * 最后执行`$ make modules_prepare`  
 
 * 回到LiME/src文件夹进行编译  
 
-    $ cd LiME/src/  
-    $ make -C ~/Desktop/test1/linux-4.18.0-80.el8/ KVER=4.18.0-80.11.2.el8_0.x86_64 M=$(pwd)  
+        $ cd LiME/src/  
+        $ make -C ~/Desktop/test1/linux-4.18.0-80.el8/ KVER=4.18.0-80.11.2.el8_0.x86_64 M=$(pwd)  
 
     * 这里`~/Desktop/test1/linux-4.18.0-80.el8/`是下载的kernel source的文件夹  
     * `KVER=`后面是kernel version  
@@ -232,7 +232,7 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
 * A compiled lime.ko is created，放到目标机器中加载  
     * 先将上一步生成的内核模块`lime.ko`拷贝到目标机器中，加载：
 
-        $ sudo insmod lime.ko "path=./dump.mem format=lime timeout=0"   
+            $ sudo insmod lime.ko "path=./dump.mem format=lime timeout=0"   
 
     * 然后等待`dump.mem`在当前文件夹中生成  
 
