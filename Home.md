@@ -111,7 +111,7 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
 * Then use insmod to load it
     
-        $ sudo insmod <name>.ko "path=../dump.mem format=lime timeout=0"
+        $ sudo insmod [name>.ko "path=../dump.mem format=lime timeout=0"
     > * 这里重要的是设置`format=lime timeout=0`  
     > * 等待内存转储文件`dump.mem`生成，就完成了  
     > * `dump.mem`是原始数据格式，尝试以下命令，看到第一行的Emil就 表示格式是lime   
@@ -139,7 +139,7 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
 * Copy profile zip to the Volatility plugin path
 
-        $ cp <name>.zip ./volatility/volatility/plugins/overlays/linux   
+        $ cp [name].zip ./volatility/volatility/plugins/overlays/linux   
 
 * Test if installation is complete and profile is configured
 
@@ -179,7 +179,7 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
     > * 例如，我使用`$(uname -r)`查询目标机器对应的版本号为`4.18.0-80.11.2.el8_0.x86_64`  
     > * 我以<https://vault.centos.org/>作为根目录开始搜索，在如下地址找到了对应的rpm文件  
-    > <img width="500" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/032e4a07-59bf-4918-84c5-664b81190526">
+    > <img width="600" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/032e4a07-59bf-4918-84c5-664b81190526">
   
     * 解压rpm文件，找到linux-[version]文件夹： 
 
@@ -196,10 +196,10 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
         $ git clone http://kernel.ubuntu.com/git-repos/ubuntu/ubuntu-< release >.git  
 	$ git tag -l  
-	$ git checkout < tag > 
+	$ git checkout [tag] 
 
 * 调整内核配置文件  
-    * 回到目标机器，先将目标机器的`/boot/config-<version>`文件拷贝到本机刚刚下载的kernel source文件夹内(文件夹根目录)，改名为`.config`  
+    * 回到目标机器，先将目标机器的`/boot/config-[version]`文件拷贝到本机刚刚下载的kernel source文件夹内(文件夹根目录)，改名为`.config`  
     * 然后在文件夹内执行`$ make olddefconfig`
     
         <img width="500" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/24e28a5d-bda0-471e-bd6d-e9130f8a416f">
@@ -221,7 +221,7 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
     * 最后执行`$ make modules_prepare`  
 
-* 回到LiME/src文件夹进行编译  
+* 回到`LiME/src`文件夹进行编译  
 
         $ cd LiME/src/  
         $ make -C ~/Desktop/test1/linux-4.18.0-80.el8/ KVER=4.18.0-80.11.2.el8_0.x86_64 M=$(pwd)  
@@ -251,7 +251,7 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
     * 按照下图修改Makefile，指向我们之前下载并配置的内核源码文件目录(comment掉原来的Makefile内容，然后参照下图修改`drawf`部分)
 
-        <img width="468" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/a61e6ff7-76e5-486a-8753-20d410560bf9">
+    <img width="468" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/a61e6ff7-76e5-486a-8753-20d410560bf9">
  
         $ make  
 
