@@ -155,7 +155,7 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
 <a name="Part2"></a>
 ### Part 2: 分析外部目标机器内存的具体步骤  
 > * _这部分的目的是在本机用LiME生成外部目标机器可用的内核模块，直接用目标机器加载模块获取内存，不需要在目标机器上下载和编译_
-> * _可以参考文档<https://github.com/504ensicsLabs/LiME/blob/master/doc/external_modules.md>_
+> * _可以参考文档 <https://github.com/504ensicsLabs/LiME/blob/master/doc/external_modules.md>_
 
 **1. Install Linux dependencies**  
     
@@ -173,15 +173,16 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
 * 寻找并下载目标机器的kernel source
 > [参考文档](https://github.com/504ensicsLabs/LiME/blob/master/doc/external_modules.md)中介绍了获取Ubuntu内核源码的详细步骤，还有一些其他的资源，可以参考；我试验的内核是`CentOS linux-4.18.0-80.11.2.el8_0`，下文会有详细步骤
     
-    (a) CentOS  
-    * 从下面的链接中下载目标版本的rpm文件（将<version>替换为CentOS对应的版本），解压，找到对应的内核源码文件夹：
-<https://vault.centos.org/[version]/BaseOS/Source/SPackages/>
+    (a) CentOS
+
+    * 从下面的链接中下载目标版本的rpm文件（将[version]替换为CentOS对应的版本），解压，找到对应的内核源码文件夹:  
+    <https://vault.centos.org/[version]/BaseOS/Source/SPackages/>
 
     > * 例如，使用`$(uname -r)`查询目标机器对应的版本号为`4.18.0-80.11.2.el8_0.x86_64`  
     > * 我以<https://vault.centos.org/>作为根目录开始搜索，在如下地址找到了对应的rpm文件  
 
     <img width="600" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/032e4a07-59bf-4918-84c5-664b81190526">  
-    > * 解压rpm文件，找到linux-<version>文件夹：
+    > * 解压rpm文件，找到linux-[version]文件夹：
     >     $ mkdir test
             $ mv kernel-4.18.0-80.11.2.el8_0.src.rpm ./test
             $ cd test
@@ -206,15 +207,17 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
 * 添加正确的kernel version
     * 使用`$ make kernelrelease`查看当前下载的内核源码所对应的版本，这时候应该是没有local version后缀的。比如目标机器`$(uname -r)`显示的版本是`4.18.0-80.11.2.el8_0.x86_64`，但此时`$ make kernelrelease`显示的只是`4.18.0`
 
-        <img width="374" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/fdd9fc4a-d162-44f9-a5ad-521bcc8dc917">
+        <img width="400" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/fdd9fc4a-d162-44f9-a5ad-521bcc8dc917">
     * 编辑.config，添加如下部分：
         `CONFIG_LOCALVERSION="-80.11.2.el8_0.x86_64"`
         `CONFIG_LOCALVERSION_AUTO=n`
-        <img width="291" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/8fea9a13-a8b8-4af4-be06-e92f452a6f35">
+
+        <img width="400" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/8fea9a13-a8b8-4af4-be06-e92f452a6f35">
 
 
     * 再尝试`$ make kernelrelease`，显示的版本应该就全了  
-        <img width="324" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/84f35379-ed79-4c6e-87ad-25de0c1a5935">
+
+        <img width="400" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/84f35379-ed79-4c6e-87ad-25de0c1a5935">
 
     * 最后执行`$ make modules_prepare`  
 
