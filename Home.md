@@ -37,15 +37,15 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
 <a name="Step2"></a>
 **2. Install Python dependencies**
 
-* pip for Python2  
+* pip for Python2
 
-    We can install pip with Python2, for example:  
+We can install pip with Python2, for example:  
         $ wget https://bootstrap.pypa.io/pip/2.7/get-pip.py  
         $ python2 get-pip.py
 
-* Python setuptools  
+* Python setuptools
 
-    Once we've installed pip, we can then install setuptools using the command:  
+Once we've installed pip, we can then install setuptools using the command:  
         $ python2 -m pip install setuptools  
  
 * yara 
