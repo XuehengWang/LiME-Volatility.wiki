@@ -190,13 +190,13 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
             $ tar -xf linux-4.18.0-80.11.2.el8_0.tar.xz  
             $ cd linux-4.18.0-80.11.2.el8_0   
 
-    * 👆`linux-4.18.0-80.11.2.el8_0`就是我们的内核源码文件夹了 
+    * 👆`linux-4.18.0-80.11.2.el8_0` 就是我们的内核源码文件夹了 
 
     (b) Ubuntu
 
-        $ git clone http://kernel.ubuntu.com/git-repos/ubuntu/ubuntu-< release >.git  
+        $ git clone http://kernel.ubuntu.com/git-repos/ubuntu/ubuntu-[release].git  
 	$ git tag -l  
-	$ git checkout [tag] 
+	$ git checkout [tag]  
 
 * 调整内核配置文件  
     * 回到目标机器，先将目标机器的`/boot/config-[version]`文件拷贝到本机刚刚下载的kernel source文件夹内(文件夹根目录)，改名为`.config`  
