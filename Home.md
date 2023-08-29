@@ -39,14 +39,14 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
 * pip for Python2
 
-    If pip is not installed, We could first install it with Python2
+    If pip is not installed, We could first install it with Python2：
 
         $ wget https://bootstrap.pypa.io/pip/2.7/get-pip.py
         $ python2 get-pip.py
 
 * Python setuptools
 
-    Once having pip, we can then install setuptools using the command
+    Once having pip, we can then install setuptools using the command：
 
         $ python2 -m pip install setuptools  
  
@@ -90,8 +90,8 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
 **3. (分析本机内存) 使用LiME抓取内存**
 
-> _这一部分针对想要获取本机的内存，并原地进行分析的情况_
-> _可以参考[官方文档](https://github.com/volatilityfoundation/volatility/wiki/Linux)_  
+> _这一部分针对想要获取本机的内存，并原地进行分析的情况_  
+> _可以参考[官方文档](https://github.com/volatilityfoundation/volatility/wiki/Linux)_   
 > _如果想要获取其他目标机器的内存，并传到本地进行分析，请参考 [Part 2: 分析外部目标机器内存的具体步骤](#Part2)_
 
 * 安装内核头文件
@@ -110,13 +110,13 @@ Part 3: 这部分总结了一些在操作过程中可能遇到的问题，如果
 * Then use insmod to load it
     
         $ sudo insmod <name>.ko "path=../dump.mem format=lime timeout=0"
-    > * 这里重要的是设置`format=lime timeout=0`  
-    > * 等待内存转储文件`dump.mem`生成，就完成了  
-    > * dump.mem是原始数据格式，尝试以下命令，看到第一行的Emil就 表示格式是lime   
+    > 这里重要的是设置`format=lime timeout=0`  
+    > 等待内存转储文件`dump.mem`生成，就完成了  
+    > `dump.mem`是原始数据格式，尝试以下命令，看到第一行的Emil就 表示格式是lime   
             
-        `$ hexdump -C ~/LiME/dump.mem | head`  
+    `$ hexdump -C ~/LiME/dump.mem | head`  
 
-        <img width="500" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/c5b85544-9bbe-4d52-873b-e9f8b7106dc3">
+    <img width="500" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/c5b85544-9bbe-4d52-873b-e9f8b7106dc3">
 
 **4. (分析本机内存) 安装volatility + 配置对应的profile**
 * Clone from Directory  
