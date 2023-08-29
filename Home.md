@@ -179,8 +179,7 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
     > * 例如，我使用`$(uname -r)`查询目标机器对应的版本号为`4.18.0-80.11.2.el8_0.x86_64`  
     > * 我以<https://vault.centos.org/>作为根目录开始搜索，在如下地址找到了对应的rpm文件  
-
-        <img width="600" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/032e4a07-59bf-4918-84c5-664b81190526">
+    > <img width="600" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/032e4a07-59bf-4918-84c5-664b81190526">
   
     * 解压rpm文件，找到linux-[version]文件夹： 
 
@@ -195,8 +194,8 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
     (b) Ubuntu
 
-        $ git clone http://kernel.ubuntu.com/git-repos/ubuntu/ubuntu-< release >.git
-	$ git tag -l
+        $ git clone http://kernel.ubuntu.com/git-repos/ubuntu/ubuntu-< release >.git  
+	$ git tag -l  
 	$ git checkout < tag > 
 
 * 调整内核配置文件  
