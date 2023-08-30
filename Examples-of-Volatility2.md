@@ -45,25 +45,25 @@
     <img width="550" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/98815975-43ee-4422-8eee-2b8e52fbb62f">
 
 
-* linux_bash: 查看Bash command history
+### linux_bash: 查看Bash command history
 
         $ python2 vol.py -f ../LiME/dump.mem linux_bash --profile=<Profile name>
     
     <img width="550" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/b76db0cf-032d-4a9f-b42a-b8ddcd6cd41b">
 
 
-* linux_mount: what files were opened by which processes
+### linux_mount: what files were opened by which processes
 
         $ python2 vol.py -f ../LiME/dump.mem linux_lsof --profile=<Profile name>
 
     <img width="550" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/4d505b28-357a-4b55-ac4e-c54a065235fc">
 
 
-* Check the Linux plugins scripts
+### Check the Linux plugins scripts
 
         $ ls volatility/plugins/linux/
 	
-* Open a shell within the memory dump
+### Open a shell within the memory dump
 
         $ python2 vol.py -f ../LiME/dump.mem linux_volshell --profile=<Profile name> -v
 
