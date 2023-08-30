@@ -180,6 +180,7 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
     > * 例如，我使用`$(uname -r)`查询目标机器对应的版本号为`4.18.0-80.11.2.el8_0.x86_64`  
     > * 我以<https://vault.centos.org/>作为根目录开始搜索，在如下地址找到了对应的rpm文件  
+
     > <img width="600" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/032e4a07-59bf-4918-84c5-664b81190526">
   
     * 解压rpm文件，找到`linux-[version]`文件夹： 
@@ -210,6 +211,7 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
 
     > 比如目标机器`$(uname -r)`显示的版本是`4.18.0-80.11.2.el8_0.x86_64`，但此时`$ make kernelrelease`显示的只是`4.18.0`  
+
     > <img width="500" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/fdd9fc4a-d162-44f9-a5ad-521bcc8dc917">
 
     * 编辑`.config`文件，添加如下部分: 
@@ -287,11 +289,12 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
 > * Before this step, we need to make sure the profile we built matches the target system in **Linux distribution**, **exact kernel version**, and **CPU architecture** (32-bit, 64-bit, etc)  
 > * 在使用volatility的任何插件时，python命令行都需要带上`--profile=`
 > * 例如下图，我确认了生成的Profile与我获取内存的内核版本一致后，在使用任何插件时都应在命令行包含`--profile=LinuxUbuntu_4_15_0-112-generic_profilex64`  
+
 >     <img width="600" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/ebc8bb2a-d195-4b29-aa97-19cde48456e8">
 
 * Linux支持的Plugins
 
-    $ python2 vol.py --info  | grep linux
+        $ python2 vol.py --info  | grep linux
 
     <img width="550" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/6f09257e-030f-4c5a-bc9f-6a3fb36fd965">
     <img width="550" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/4faf4e42-1517-436b-9109-661af1f5c8d9">
@@ -343,7 +346,7 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
         $ ls volatility/plugins/linux/
 	
-* open a shell within the memory dump
+* Open a shell within the memory dump
 
         $ python2 vol.py -f ../LiME/dump.mem linux_volshell --profile=<Profile name> -v
 
@@ -356,30 +359,30 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
 > 一些可能遇到的问题和解决方案，Good luck!  
 
-* 安装yara-python时遇到openssl报错：`openssl/x509.h: No such file or directory`   
+* **安装yara-python时遇到openssl报错：`openssl/x509.h: No such file or directory`**   
 
-**Solution:**
+    **Solution:**
+
 https://stackoverflow.com/questions/17915098/openssl-ssl-h-no-such-file-or-directory-during-installation-of-git
 
-***
 
-* /bin/sh: dwarfdump: command not found
 
-**Solution:** 
+* **/bin/sh: dwarfdump: command not found**
+
+    **Solution:**  
 1. First try to apt-get dwarfdump on Debian/Ubuntu or the libdwarf-tools package on other distributions.
 2. If failed, try to build from the [source package](https://www.prevanders.net/dwarf.html), make sure to build libdwarf first and then dwarfdump
 3. CentOS参考[这篇文章](https://blog.csdn.net/Edidaughter/article/details/113647414)解决了问题
 
-***
 
-* Volatility make的时候出现：
+* **Volatility make的时候出现：**
 
-    CC [M] .../volatility/tools/linux/module.o
+    CC [M] .../volatility/tools/linux/module.o`
     MODPOST .../volatility/tools/linux/Module.symvers
     ERROR: modpost: missing MODULE_LICENSE() in .../volatility/tools/linux/module.o
     make[1]: *** [scripts/Makefile.modpost:150: .../volatility/tools/linux/Module.symvers] Error 1
 
-**Solution:** 
+    **Solution:**  
 add `MODULE_LICENSE("GPL");` as last line in file `volatility/tools/linux/module.c`
 
 ***
