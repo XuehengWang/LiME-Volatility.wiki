@@ -1,7 +1,7 @@
 # 一些可能遇到的问题和解决方案，Good luck!  
 
 
-### 安装yara-python时遇到openssl报错：`openssl/x509.h: No such file or directory`   
+* 安装yara-python时遇到openssl报错：`openssl/x509.h: No such file or directory`   
 
 **Solution:**  
 1. Try commands like `$ sudo apt-get install libssl-dev` or `$ yum install -y openssl-devel`
