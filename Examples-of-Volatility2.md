@@ -2,9 +2,10 @@
 
 * In this part, we will introduce some Linux plugins of volatility to analyze the memory file we extracted (either from our local machine or some external machines)  
 * Before this part, we need to make sure the profile we built matches the target system in **Linux distribution**, **exact kernel version**, and **CPU architecture** (32-bit, 64-bit, etc)  
+
 * NOTE：在使用volatility的任何插件时，python命令行都需要带上`--profile=`
 
-> 例如下图，我确认了生成的Profile与我获取内存的内核版本一致后，在使用任何插件时都应在命令行包含`--profile=LinuxUbuntu_4_15_0-112-generic_profilex64`  
+> 例如下图，我查看生成的Profile，确认了与我获取内存的内核版本一致后；在使用任何插件时，都应在命令行包含`--profile=LinuxUbuntu_4_15_0-112-generic_profilex64`  
 
   <img width="600" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/ebc8bb2a-d195-4b29-aa97-19cde48456e8">
 
