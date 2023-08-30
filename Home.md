@@ -16,7 +16,7 @@ Part 1: 在第一个使用场景中，我们将使用LiME抓取本机内存，�
 
 Part 2: 在第二个使用场景中，我们想要对外部测试机器进行内存取证。为了避免在测试机器上下载和编译额外的程序，或破坏测试机器的环境，我们将先在本机使用LiME编译一个内核模块（对应目标机器的内核版本），然后将编译好的内核模块放入测试机器上加载以抓取内存。之后，我们将获取的内存文件传回本机，使用Volatility进行分析。此场景中我使用的试验内核是`CentOS linux-4.18.0-80.11.2.el8_0`，请参考章节[Part 2: 分析外部目标机器内存的具体步骤](#Part2)依次安装和运行程序。
 
-Part 3: 这部分会展示volatility一些常用的插件和功能，无论分析本机内存的场景还是外部机器的场景，这些插件都可以帮助我们进行内存取证。完成安装后可以参考章节[Part 3: volatility2的部分功能](#Examples)。
+Part 3: 这部分会展示Volatility一些常用的插件和功能，无论分析本机内存的场景还是外部机器的场景，这些插件都可以帮助我们进行内存取证。完成安装后可以参考章节[Part 3: Volatility2的部分功能](#Examples)。
 
 Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果遇到类似的问题可以参考章节[Part 4: Trouble Shooting](#TroubleShooting)。不过，更希望整个操作过程顺利流畅，不遇到坑和问题:)
 
@@ -120,7 +120,7 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
     <img width="500" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/c5b85544-9bbe-4d52-873b-e9f8b7106dc3">
 
-**4. (分析本机内存) 安装volatility + 配置对应的profile**
+**4. (分析本机内存) 安装Volatility + 配置对应的profile**
 * Clone from Directory  
 
         $ git clone https://github.com/volatilityfoundation/volatility.git  
@@ -149,7 +149,7 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
     * 这时候应该能识别到profile文件了👇
 
         <img width="600" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/01403f0d-9670-45ca-951b-3ae0c04a22e2">  
-    * volatility的一些具体功能请参考[Part 3: volatility2的部分功能](#Examples), 可以跳过 _Part 2_
+    * Volatility的一些具体功能请参考[Part 3: Volatility2的部分功能](#Examples), 可以跳过 _Part 2_
 
 ---
 <a name="Part2"></a>
@@ -181,7 +181,7 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
     > * 我以<https://vault.centos.org/>作为根目录开始搜索，在如下地址找到了对应的rpm文件  
     > <img width="600" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/032e4a07-59bf-4918-84c5-664b81190526">
   
-    * 解压rpm文件，找到linux-[version]文件夹： 
+    * 解压rpm文件，找到`linux-[version]`文件夹： 
 
             $ mkdir test  
             $ mv kernel-4.18.0-80.11.2.el8_0.src.rpm ./test  
@@ -205,10 +205,11 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
         <img width="500" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/24e28a5d-bda0-471e-bd6d-e9130f8a416f">
 
 * 添加正确的kernel version
-    * 使用`$ make kernelrelease`查看当前下载的内核源码所对应的版本，这时候应该是没有local version后缀的。比如目标机器`$(uname -r)`显示的版本是`4.18.0-80.11.2.el8_0.x86_64`，但此时`$ make kernelrelease`显示的只是`4.18.0`
+    * 使用`$ make kernelrelease`查看当前下载的内核源码所对应的版本，这时候应该是没有local version后缀的
+    > 比如目标机器`$(uname -r)`显示的版本是`4.18.0-80.11.2.el8_0.x86_64`，但此时`$ make kernelrelease`显示的只是`4.18.0`  
+    > <img width="500" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/fdd9fc4a-d162-44f9-a5ad-521bcc8dc917">
 
-        <img width="500" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/fdd9fc4a-d162-44f9-a5ad-521bcc8dc917">
-    * 编辑.config，添加如下部分：
+    * 编辑`.config`文件，添加如下部分: 
 
         `CONFIG_LOCALVERSION="-80.11.2.el8_0.x86_64`  
         `CONFIG_LOCALVERSION_AUTO=n`
@@ -230,14 +231,14 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
     * 这里`~/Desktop/test1/linux-4.18.0-80.el8/`是下载的kernel source的文件夹  
     * `KVER=`后面是kernel version  
 
-* A compiled lime.ko is created，放到目标机器中加载  
+* 生成了一个编译好的`lime.ko`，放到目标机器中加载  
     * 先将上一步生成的内核模块`lime.ko`拷贝到目标机器中，加载：
 
             $ sudo insmod lime.ko "path=./dump.mem format=lime timeout=0"   
 
     * 然后等待`dump.mem`在当前文件夹中生成  
 
-**6. (分析外部机器内存) 安装volatility + 配置对应的profile**  
+**6. (分析外部机器内存) 安装Volatility + 配置对应的profile**  
 > 这步的目的是把从目标机器上获取的内存文件传输到本机，用volatility进行分析，这些步骤不需要在目标机器上执行  
 
 * Clone from Directory 
@@ -250,11 +251,11 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
         $ cd /tools/linux  
 
-    * 按照下图修改Makefile，指向我们之前下载并配置的内核源码文件目录(comment掉原来的Makefile内容，然后参照下图修改`drawf`部分)
+    * 按照下图修改`Makefile`，指向我们之前下载并配置的内核源码文件目录(comment掉原来的Makefile内容，然后参照下图修改`drawf`部分)  
 
-    <img width="468" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/a61e6ff7-76e5-486a-8753-20d410560bf9">
- 
-        $ make  
+        <img width="468" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/a61e6ff7-76e5-486a-8753-20d410560bf9">  
+
+    * 然后执行`$ make`
 
 * Make a profile zip：module.dwarf + System.map       
 
@@ -273,32 +274,32 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
         $ cd volatility  
         $ python2 vol.py --info | grep Linux  
 
-    * 这时候应该就可以识别到Profile文件了，可以开始分析内存文件  
+    * 这时候应该就可以识别到Profile文件了，可以开始分析内存文件，Volatility的一些具体功能请参考[Part 3: Volatility2的部分功能](#Examples)
 
 ---
 <a name="Examples"></a>
-### Part 3: volatility2的部分功能
+### Part 3: Volatility2的部分功能
 
-> In this part, we will introduce some Linux plugins of volatility to analyze the memory file we extracted (either from our local machine or some external machines)  
-> Before this step, we need to make sure the profile we built matches the target system in **Linux distribution**, **exact kernel version**, and **CPU architecture** (32-bit, 64-bit, etc)  
-> 在使用volatility的任何插件时，python命令行都需要带上`--profile=`
-> 例如下图，我确认了生成的Profile与我获取内存的内核版本一致后，在使用任何插件时都应在命令行包含`--profile=LinuxUbuntu_4_15_0-112-generic_profilex64`  
-<img width="416" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/ebc8bb2a-d195-4b29-aa97-19cde48456e8">
+> * In this part, we will introduce some Linux plugins of volatility to analyze the memory file we extracted (either from our local machine or some external machines)  
+> * Before this step, we need to make sure the profile we built matches the target system in **Linux distribution**, **exact kernel version**, and **CPU architecture** (32-bit, 64-bit, etc)  
+> * 在使用volatility的任何插件时，python命令行都需要带上`--profile=`
+> * 例如下图，我确认了生成的Profile与我获取内存的内核版本一致后，在使用任何插件时都应在命令行包含`--profile=LinuxUbuntu_4_15_0-112-generic_profilex64`  
+> <img width="500" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/ebc8bb2a-d195-4b29-aa97-19cde48456e8">
 
 * Linux支持的Plugins
 
     $ python2 vol.py --info  | grep linux
 
-    <img width="459" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/6f09257e-030f-4c5a-bc9f-6a3fb36fd965">
-    <img width="459" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/4faf4e42-1517-436b-9109-661af1f5c8d9">
+    <img width="550" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/6f09257e-030f-4c5a-bc9f-6a3fb36fd965">
+    <img width="550" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/4faf4e42-1517-436b-9109-661af1f5c8d9">
 
 
 * linux_psaux: 查看系统运行的程序
 
     $ python2 vol.py -f ../LiME/dump.mem linux_psaux --profile=<Profile name>
 
-    <img width="459" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/706e6c1c-df42-4e7f-9888-ec36f20ec1db">
-    <img width="459" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/943635e1-e94f-4025-a482-bbdbd6497550">
+    <img width="550" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/706e6c1c-df42-4e7f-9888-ec36f20ec1db">
+    <img width="550" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/943635e1-e94f-4025-a482-bbdbd6497550">
 
 
 * linux_netstat: 查看网络连接状态
