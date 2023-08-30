@@ -254,7 +254,7 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
     * 按照下图修改`Makefile`，指向我们之前下载并配置的内核源码文件目录(comment掉原来的Makefile内容，然后参照下图修改`drawf`部分)  
 
-        <img width="468" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/a61e6ff7-76e5-486a-8753-20d410560bf9">  
+        <img width="500" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/a61e6ff7-76e5-486a-8753-20d410560bf9">  
 
     * 然后执行`$ make`
 
@@ -262,7 +262,7 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
     * 从目标机器中找到`/boot/System.map-[version]`文件，复制到本机  
 
-        $ sudo zip <name>._profile.zip ./volatility/tools/linux/module.dwarf System.map  
+        $ sudo zip [name]._profile.zip ./volatility/tools/linux/module.dwarf System.map  
 
     * 注：上面`System.map`使用的是目标机器的，`module.dwarf`是上一步使用make生成的  
 
@@ -285,7 +285,7 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
 > * Before this step, we need to make sure the profile we built matches the target system in **Linux distribution**, **exact kernel version**, and **CPU architecture** (32-bit, 64-bit, etc)  
 > * 在使用volatility的任何插件时，python命令行都需要带上`--profile=`
 > * 例如下图，我确认了生成的Profile与我获取内存的内核版本一致后，在使用任何插件时都应在命令行包含`--profile=LinuxUbuntu_4_15_0-112-generic_profilex64`  
-> <img width="500" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/ebc8bb2a-d195-4b29-aa97-19cde48456e8">
+>     <img width="600" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/ebc8bb2a-d195-4b29-aa97-19cde48456e8">
 
 * Linux支持的Plugins
 
@@ -297,7 +297,7 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
 * linux_psaux: 查看系统运行的程序
 
-    $ python2 vol.py -f ../LiME/dump.mem linux_psaux --profile=<Profile name>
+        $ python2 vol.py -f ../LiME/dump.mem linux_psaux --profile=<Profile name>
 
     <img width="550" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/706e6c1c-df42-4e7f-9888-ec36f20ec1db">
     <img width="550" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/943635e1-e94f-4025-a482-bbdbd6497550">
@@ -305,52 +305,50 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
 * linux_netstat: 查看网络连接状态
 
-    $ python2 vol.py -f ../LiME/dump.mem linux_netstat --profile=<Profile name>
+        $ python2 vol.py -f ../LiME/dump.mem linux_netstat --profile=<Profile name>
 
-    <img width="459" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/e2eead44-6dbc-43fa-89d5-118ab13a2660">
+    <img width="550" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/e2eead44-6dbc-43fa-89d5-118ab13a2660">
 
 
 * linux_mount: which file system were mounted
 
-    $ python2 vol.py -f ../LiME/dump.mem linux_mount --profile=<Profile name>
+        $ python2 vol.py -f ../LiME/dump.mem linux_mount --profile=<Profile name>
 
-    <img width="459" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/6a0ffa78-fa4b-450c-b143-b73459c2a664">
+    <img width="550" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/6a0ffa78-fa4b-450c-b143-b73459c2a664">
 
 * linux_mount: what kernel modules were loaded
 
-    $ python2 vol.py -f ../LiME/dump.mem linux_lsmod --profile=<Profile name>
+        $ python2 vol.py -f ../LiME/dump.mem linux_lsmod --profile=<Profile name>
 
-    <img width="459" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/98815975-43ee-4422-8eee-2b8e52fbb62f">
+    <img width="550" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/98815975-43ee-4422-8eee-2b8e52fbb62f">
 
 
 * linux_bash: 查看Bash command history
 
-    $ python2 vol.py -f ../LiME/dump.mem linux_bash --profile=<Profile name>
+        $ python2 vol.py -f ../LiME/dump.mem linux_bash --profile=<Profile name>
     
-    <img width="459" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/b76db0cf-032d-4a9f-b42a-b8ddcd6cd41b">
+    <img width="550" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/b76db0cf-032d-4a9f-b42a-b8ddcd6cd41b">
 
 
 * linux_mount: what files were opened by which processes
 
-    $ python2 vol.py -f ../LiME/dump.mem linux_lsof --profile=<Profile name>
+        $ python2 vol.py -f ../LiME/dump.mem linux_lsof --profile=<Profile name>
 
-    <img width="459" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/4d505b28-357a-4b55-ac4e-c54a065235fc">
+    <img width="550" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/4d505b28-357a-4b55-ac4e-c54a065235fc">
 
 
 * Check the Linux plugins scripts
 
-    $ ls volatility/plugins/linux/
+        $ ls volatility/plugins/linux/
 	
 * open a shell within the memory dump
 
-    $ python2 vol.py -f ../LiME/dump.mem linux_volshell --profile=<Profile name> -v
+        $ python2 vol.py -f ../LiME/dump.mem linux_volshell --profile=<Profile name> -v
 
-    <img width="459" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/7e8e9519-0c8a-4aa4-b790-06c582ca14b4">
-
-
-确认我们的profile文件生效并与抓取内存的版本匹配
+    <img width="550" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/7e8e9519-0c8a-4aa4-b790-06c582ca14b4">
 
 ---
+
 <a name="TroubleShooting"></a>
 ### Part 4: Trouble Shooting
 
