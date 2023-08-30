@@ -177,6 +177,7 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
     * 从下面的链接中下载目标版本的rpm文件（将[version]替换为CentOS对应的版本），解压，找到对应的内核源码文件夹:  
     <https://vault.centos.org/[version]/BaseOS/Source/SPackages/>  
 
+
     > * 例如，我使用`$(uname -r)`查询目标机器对应的版本号为`4.18.0-80.11.2.el8_0.x86_64`  
     > * 我以<https://vault.centos.org/>作为根目录开始搜索，在如下地址找到了对应的rpm文件  
     > <img width="600" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/032e4a07-59bf-4918-84c5-664b81190526">
@@ -206,6 +207,7 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
 * 添加正确的kernel version
     * 使用`$ make kernelrelease`查看当前下载的内核源码所对应的版本，这时候应该是没有local version后缀的  
+
 
     > 比如目标机器`$(uname -r)`显示的版本是`4.18.0-80.11.2.el8_0.x86_64`，但此时`$ make kernelrelease`显示的只是`4.18.0`  
     > <img width="500" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/fdd9fc4a-d162-44f9-a5ad-521bcc8dc917">
