@@ -370,8 +370,8 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
 * /bin/sh: dwarfdump: command not found
 
 **Solution:**  
-1. First try to apt-get dwarfdump on Debian/Ubuntu or the libdwarf-tools package on other distributions.
-2. If failed, try to build from the [source package](https://www.prevanders.net/dwarf.html), make sure to build libdwarf first and then dwarfdump
+1. First try to apt-get `dwarfdump` on Debian/Ubuntu or the `libdwarf-tools` package on other distributions.
+2. If failed, try to build from the [source package](https://www.prevanders.net/dwarf.html), make sure to build `libdwarf` first and then `dwarfdump`
 3. CentOS参考[这篇文章](https://blog.csdn.net/Edidaughter/article/details/113647414)解决了问题
 
 ***
@@ -392,12 +392,13 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
 **Solution:**  
 1. 添加软件源  
-2(a). Kali可以参考：  
-<https://blog.csdn.net/qq_21774161/article/details/68070594>   
-<https://zhuanlan.zhihu.com/p/440536192>
 
-2(b). Ubuntu可以参考：  
-<https://blog.csdn.net/dafeigehaha/article/details/113704911>
+    Kali可以参考：  
+    <https://blog.csdn.net/qq_21774161/article/details/68070594>   
+    <https://zhuanlan.zhihu.com/p/440536192>
+
+    Ubuntu可以参考：  
+    <https://blog.csdn.net/dafeigehaha/article/details/113704911>
 
 *** 
 
@@ -427,11 +428,13 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
 <https://mudongliang.github.io/2021/01/20/error-new-address-family-defined-please-update-secclass_map.html>   
 <https://blog.csdn.net/zhangpengfei991023/article/details/109672491>   
 
+***
+
 * 在编译内核`$ make modules_prepare`时，遇到：
 
-    /bin/sh: 1: bison: not found
-    /bin/sh: 1: flex: not found
-    /bin/sh: 1: bc: not found
+    /bin/sh: 1: bison: not found  
+    /bin/sh: 1: flex: not found  
+    /bin/sh: 1: bc: not found  
 
 **Solution:**   
 1. 遇到类似问题，直接用apt安装缺失的依赖包就可以了
