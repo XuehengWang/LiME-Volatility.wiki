@@ -27,44 +27,44 @@
 
 ### linux_netstat: 查看网络连接状态
 
-        $ python2 vol.py -f ../LiME/dump.mem linux_netstat --profile=<Profile name>
+    $ python2 vol.py -f ../LiME/dump.mem linux_netstat --profile=<Profile name>
 
-    <img width="550" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/e2eead44-6dbc-43fa-89d5-118ab13a2660">
+<img width="550" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/e2eead44-6dbc-43fa-89d5-118ab13a2660">
 
 
 ### linux_mount: which file system were mounted
 
-        $ python2 vol.py -f ../LiME/dump.mem linux_mount --profile=<Profile name>
+    $ python2 vol.py -f ../LiME/dump.mem linux_mount --profile=<Profile name>
 
-    <img width="550" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/6a0ffa78-fa4b-450c-b143-b73459c2a664">
+<img width="550" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/6a0ffa78-fa4b-450c-b143-b73459c2a664">
 
 ### linux_lsmod: what kernel modules were loaded
 
-        $ python2 vol.py -f ../LiME/dump.mem linux_lsmod --profile=<Profile name>
+    $ python2 vol.py -f ../LiME/dump.mem linux_lsmod --profile=<Profile name>
 
-    <img width="550" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/98815975-43ee-4422-8eee-2b8e52fbb62f">
+<img width="550" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/98815975-43ee-4422-8eee-2b8e52fbb62f">
 
 
 ### linux_bash: 查看Bash command history
 
-        $ python2 vol.py -f ../LiME/dump.mem linux_bash --profile=<Profile name>
+    $ python2 vol.py -f ../LiME/dump.mem linux_bash --profile=<Profile name>
     
-    <img width="550" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/b76db0cf-032d-4a9f-b42a-b8ddcd6cd41b">
+<img width="550" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/b76db0cf-032d-4a9f-b42a-b8ddcd6cd41b">
 
 
 ### linux_mount: what files were opened by which processes
 
-        $ python2 vol.py -f ../LiME/dump.mem linux_lsof --profile=<Profile name>
+    $ python2 vol.py -f ../LiME/dump.mem linux_lsof --profile=<Profile name>
 
-    <img width="550" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/4d505b28-357a-4b55-ac4e-c54a065235fc">
+<img width="550" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/4d505b28-357a-4b55-ac4e-c54a065235fc">
 
 
 ### Check the Linux plugins scripts
 
-        $ ls volatility/plugins/linux/
+    $ ls volatility/plugins/linux/
 	
 ### Open a shell within the memory dump
 
-        $ python2 vol.py -f ../LiME/dump.mem linux_volshell --profile=<Profile name> -v
+    $ python2 vol.py -f ../LiME/dump.mem linux_volshell --profile=<Profile name> -v
 
-    <img width="550" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/7e8e9519-0c8a-4aa4-b790-06c582ca14b4">
+<img width="550" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/7e8e9519-0c8a-4aa4-b790-06c582ca14b4">
