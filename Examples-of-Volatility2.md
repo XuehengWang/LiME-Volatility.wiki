@@ -11,18 +11,18 @@
 
 ### 查看Linux支持的Plugins
 
-        $ python2 vol.py --info  | grep linux
+    $ python2 vol.py --info  | grep linux
 
-    <img width="550" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/6f09257e-030f-4c5a-bc9f-6a3fb36fd965">
-    <img width="550" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/4faf4e42-1517-436b-9109-661af1f5c8d9">
+<img width="550" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/6f09257e-030f-4c5a-bc9f-6a3fb36fd965">
+<img width="550" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/4faf4e42-1517-436b-9109-661af1f5c8d9">
 
 
 ### linux_psaux: 查看系统运行的程序
 
-        $ python2 vol.py -f ../LiME/dump.mem linux_psaux --profile=<Profile name>
+    $ python2 vol.py -f ../LiME/dump.mem linux_psaux --profile=<Profile name>
 
-    <img width="550" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/706e6c1c-df42-4e7f-9888-ec36f20ec1db">
-    <img width="550" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/943635e1-e94f-4025-a482-bbdbd6497550">
+<img width="550" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/706e6c1c-df42-4e7f-9888-ec36f20ec1db">
+<img width="550" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/943635e1-e94f-4025-a482-bbdbd6497550">
 
 
 ### linux_netstat: 查看网络连接状态
