@@ -459,5 +459,5 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
     * 安装libelf可以参考[这篇文章](https://tinylab.org/libelf/)
 
-    * 如果运行volatility出现类似`address space not found`的问题，需要检查Profile文件的生成过程是否正确
+    * 如果运行volatility出现类似"...address space not found..."的问题，需要检查Profile文件的生成过程是否正确
 
