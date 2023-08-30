@@ -9,7 +9,7 @@
 
   <img width="700" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/ebc8bb2a-d195-4b29-aa97-19cde48456e8">
 
-* 查看Linux支持的Plugins
+### 查看Linux支持的Plugins
 
         $ python2 vol.py --info  | grep linux
 
@@ -17,7 +17,7 @@
     <img width="550" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/4faf4e42-1517-436b-9109-661af1f5c8d9">
 
 
-* linux_psaux: 查看系统运行的程序
+### linux_psaux: 查看系统运行的程序
 
         $ python2 vol.py -f ../LiME/dump.mem linux_psaux --profile=<Profile name>
 
@@ -25,20 +25,20 @@
     <img width="550" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/943635e1-e94f-4025-a482-bbdbd6497550">
 
 
-* linux_netstat: 查看网络连接状态
+### linux_netstat: 查看网络连接状态
 
         $ python2 vol.py -f ../LiME/dump.mem linux_netstat --profile=<Profile name>
 
     <img width="550" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/e2eead44-6dbc-43fa-89d5-118ab13a2660">
 
 
-* linux_mount: which file system were mounted
+### linux_mount: which file system were mounted
 
         $ python2 vol.py -f ../LiME/dump.mem linux_mount --profile=<Profile name>
 
     <img width="550" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/6a0ffa78-fa4b-450c-b143-b73459c2a664">
 
-* linux_mount: what kernel modules were loaded
+### linux_lsmod: what kernel modules were loaded
 
         $ python2 vol.py -f ../LiME/dump.mem linux_lsmod --profile=<Profile name>
 
