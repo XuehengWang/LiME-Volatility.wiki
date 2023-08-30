@@ -39,9 +39,8 @@ Part 3: 这部分会展示Volatility一些常用的插件和功能，无论分�
 <a name="Step2"></a>
 **2. Install Python dependencies**  
 > NOTE: 如果默认使用Python3，一些命令可能需要明确指出安装在Python2的目录下，或者安装与Python2适配的工具，例如使用： 
-
->         $ sudo apt install -y python2-dev python2-setuptools  
->         $ pip2 install / python2 -m pip install
+>     $ sudo apt install -y python2-dev python2-setuptools  
+>     $ pip2 install / python2 -m pip install
 
 * pip for Python2
 
