@@ -153,7 +153,8 @@ Part 2: 在第二个使用场景中，我们想要对外部测试机器进行内
     * 这时候应该能识别到profile文件了👇
 
         <img width="600" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/01403f0d-9670-45ca-951b-3ae0c04a22e2">  
-    * Volatility的一些具体功能请参考[[Examples of Volatility2|Examples of Volatility2]], 可以跳过 _Part 2_
+
+* Volatility的一些具体功能请参考[[Examples of Volatility2|Examples of Volatility2]], 可以跳过 _Part 2_
 
 ---
 <a name="Part2"></a>
@@ -283,4 +284,4 @@ Part 2: 在第二个使用场景中，我们想要对外部测试机器进行内
         $ cd volatility  
         $ python2 vol.py --info | grep Linux  
 
-    * 这时候应该就可以识别到Profile文件了，可以开始分析内存文件，Volatility的一些具体功能请参考[[Examples of Volatility2|Examples of Volatility2]]
+* 这时候应该就可以识别到Profile文件了，可以开始分析内存文件，Volatility的一些具体功能请参考[[Examples of Volatility2|Examples of Volatility2]]
