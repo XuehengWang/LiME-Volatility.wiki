@@ -149,7 +149,7 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
     * 这时候应该能识别到profile文件了👇
 
         <img width="600" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/01403f0d-9670-45ca-951b-3ae0c04a22e2">  
-    * 具体volatility的一些功能请参考[Part 3: volatility2的部分功能](#Examples), 可以跳过 _Part 2_
+    * volatility的一些具体功能请参考[Part 3: volatility2的部分功能](#Examples), 可以跳过 _Part 2_
 
 ---
 <a name="Part2"></a>
@@ -194,9 +194,9 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
     (b) Ubuntu
 
-        $ git clone http://kernel.ubuntu.com/git-repos/ubuntu/ubuntu-[release].git
-	$ git tag -l  
-	$ git checkout <tag>    
+        $ git clone http://kernel.ubuntu.com/git-repos/ubuntu/ubuntu-[release].git  
+        $ git tag -l  
+        $ git checkout [tag]   
 
 * 调整内核配置文件  
     * 回到目标机器，先将目标机器的`/boot/config-[version]`文件拷贝到本机刚刚下载的kernel source文件夹内(文件夹根目录)，改名为`.config`  
@@ -209,7 +209,8 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
         <img width="500" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/fdd9fc4a-d162-44f9-a5ad-521bcc8dc917">
     * 编辑.config，添加如下部分：
-        `CONFIG_LOCALVERSION="-80.11.2.el8_0.x86_64"`
+
+        `CONFIG_LOCALVERSION="-80.11.2.el8_0.x86_64`  
         `CONFIG_LOCALVERSION_AUTO=n`
 
         <img width="500" alt="image" src="https://github.com/XuehengWang/LiME-Volatility/assets/71973702/8fea9a13-a8b8-4af4-be06-e92f452a6f35">
