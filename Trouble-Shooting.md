@@ -94,11 +94,6 @@
 
 * **Others**
 
-    * 如果默认使用Python3，一些命令可能需要明确指出安装在Python2的目录下，或者安装与Python2适配的工具，例如使用：
-
-            $ sudo apt install -y python2-dev python2-setuptools  
-            $ pip2 install / python2 -m pip install  
-
     * 安装libelf可以参考[这篇文章](https://tinylab.org/libelf/)
 
     * 如果运行volatility出现类似"...address space not found..."的问题，需要检查Profile文件的生成过程是否正确
