@@ -111,10 +111,10 @@ Part 4: 这部分总结了一些在操作过程中可能遇到的问题，如果
 
 * Then use insmod to load it
     
-        $ sudo insmod [name>.ko "path=../dump.mem format=lime timeout=0"
+        $ sudo insmod [name].ko "path=../dump.mem format=lime timeout=0"
     > * 这里重要的是设置`format=lime timeout=0`  
     > * 等待内存转储文件`dump.mem`生成，就完成了  
-    > * `dump.mem`是原始数据格式，尝试以下命令，看到第一行的Emil就 表示格式是lime   
+    > * `dump.mem`是原始数据格式，尝试下面的命令，看到第一行的Emil就 表示格式是lime   
             
     `$ hexdump -C ~/LiME/dump.mem | head`  
 
